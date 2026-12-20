@@ -8,8 +8,229 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <title>Still Clock</title>
-<meta name="still-clock-version" content="2026.12.20-final-1">
-<link id="clockStyles" rel="stylesheet" href="./style.css?v=2026.12.20-final-1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{--bg:#0a0b0a;--ink:#d4d7c8;--dim:#8e9388;--line:#353a34;--accent:#b0bb9f;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;-webkit-tap-highlight-color:transparent}
+body[data-theme=warm]{--bg:#100e0c;--ink:#e7c49a;--dim:#a78b6c;--line:#4d3b30;--accent:#e4b078}
+body[data-theme=red]{--bg:#100707;--ink:#bd5148;--dim:#984941;--line:#4e2522;--accent:#d36355}
+body[data-theme=white]{--bg:#090909;--ink:#e8e8e5;--dim:#9a9a96;--line:#353535;--accent:#e0e0dd}
+main{height:100%;display:grid;grid-template-columns:58% 42%;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));align-items:stretch}
+.panel{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;touch-action:none;user-select:none;padding:12px 4% 25px}
+.panel+.panel{border-left:1px solid var(--line);padding-left:7%;padding-right:4%}
+.view{width:100%;height:100%;display:none;align-items:center;justify-content:center;flex-direction:column;gap:clamp(6px,1.8vh,18px);animation:appear .2s ease-out}
+.view.active{display:flex}@keyframes appear{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.digital{align-items:stretch;justify-content:center}
+.date-line,.small-line{font-size:clamp(12px,3.7vh,26px);color:var(--dim);letter-spacing:.105em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.time{display:flex;align-items:center;justify-content:center;font-size:min(19vw,53vh);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.065em;line-height:.87;white-space:nowrap;transform:scaleX(.91);transform-origin:center;margin-left:-4%;margin-right:-4%}
+.colon{letter-spacing:-.1em;font-size:.73em;margin:0 .045em 0 .015em;transform:translateY(-.06em)}
+.small-line{padding-top:2px;border-top:1px solid var(--line);margin-top:5px}
+#dial{width:min(100%,68vh);height:auto;aspect-ratio:1;display:block} 
+.weather,.calendar,.hourly{align-items:stretch;justify-content:center}
+.eyebrow{display:flex;justify-content:space-between;align-items:center;font-size:clamp(12px,3.6vh,22px);letter-spacing:.07em;color:var(--dim);text-transform:uppercase}
+.weather-main{display:flex;align-items:center;justify-content:space-between;gap:3%}
+.temp{font-size:min(12vw,34vh);line-height:.9;letter-spacing:-.1em;font-weight:600;white-space:nowrap}
+.weather-icon{font-size:min(8vw,22vh);line-height:1;font-family:Arial,sans-serif;font-weight:300;color:var(--accent)}
+.summary{font-size:clamp(16px,5.3vh,32px);letter-spacing:-.025em}
+.range{font-size:clamp(11px,3.8vh,22px);color:var(--dim);display:flex;justify-content:space-between;gap:8px;white-space:nowrap;padding-top:9px;border-top:1px solid var(--line)}
+.source{font-size:clamp(10px,2.5vh,14px);color:var(--dim)}
+.source a{color:inherit;text-decoration:none}
+.dots{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px}
+.dot{padding:9px 5px;background:none;border:0;cursor:pointer;color:var(--dim)}
+.dot:before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--line)}
+.dot[aria-current=true]:before{background:var(--ink);width:14px;border-radius:6px}
+.calendar .date-num{font-size:min(15vw,42vh);font-weight:600;letter-spacing:-.1em;line-height:.85}
+.calendar .weekday{font-size:clamp(17px,6vh,36px)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:clamp(10px,3.2vh,18px);color:var(--dim)}
+.calendar-grid span{padding:2px}.calendar-grid .today{background:var(--ink);color:var(--bg);border-radius:99px}
+.calendar .cal-head{display:flex;align-items:baseline;gap:12px}.hour-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.hour-item{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(12px,4vh,23px);text-align:center}.hour-item b{font-size:clamp(17px,6vh,33px)}.hour-item span:first-child{color:var(--dim)}.hour-item .symbol{font-size:clamp(21px,7vh,40px);color:var(--accent)}
+.settings-toggle{position:fixed;top:max(7px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:32px;height:32px;border:0;background:none;color:var(--dim);font-size:21px;z-index:5;cursor:pointer;opacity:.55}
+.settings{position:fixed;top:max(40px,env(safe-area-inset-top));right:max(15px,env(safe-area-inset-right));background:var(--bg);border:1px solid var(--line);padding:10px;display:none;flex-wrap:wrap;gap:7px;z-index:6;max-width:86vw;border-radius:12px}
+.settings.open{display:flex}.settings button{min-height:40px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+#status{position:fixed;bottom:4px;right:14px;z-index:6;color:var(--dim);font-size:11px;pointer-events:none}
+body,body[data-theme]{--bg:#000;--ink:#a5cc94;--accent:var(--ink);--dim:var(--ink);--line:#333}
+main{position:absolute;inset:0;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:3vw;padding:5vh max(5vw,env(safe-area-inset-right)) 5vh max(5vw,env(safe-area-inset-left));background:black}
+.panel,.panel+.panel{border:0;padding:0;container-type:size}
+.panel+.panel{padding-left:0}
+.digital{display:none;align-items:center}.digital.active{display:flex}
+#numbers{width:100%;height:96%;display:block}
+.weather{height:76%;justify-content:space-between;gap:0}
+.date-line{white-space:nowrap;font-size:min(13.6cqw,8.8cqh);letter-spacing:-.03em;font-weight:600;justify-content:start;gap:.3em}
+.weather-main{justify-content:start;gap:4cqw;margin-top:1.5cqh}
+.temp{color:#f2f3ef;font-size:min(28cqw,19cqh);letter-spacing:-.055em;font-weight:500}
+.weather-icon{font-size:min(21cqw,15cqh);font-family:Arial,sans-serif}
+.summary{font-size:min(9cqw,6.8cqh);font-weight:600}
+.range{color:#f2f3ef;border:0;padding:1.8cqh 0 0;font-size:min(7.8cqw,5.6cqh);justify-content:start;gap:6cqw}
+.eyebrow{font-size:min(8cqw,6cqh)}
+.hourly{gap:3cqh}.hour-list{display:flex;flex-direction:column;gap:0;margin:0}
+.hour-item{display:grid;grid-template-columns:1.38fr .9fr 1fr 1fr;gap:0;height:9.6cqh;font-size:min(7.6cqw,5.4cqh);color:white;text-align:right}
+.hour-item span:first-child{text-align:left;white-space:pre;word-spacing:.24em;font-variant-numeric:tabular-nums}.hour-item .symbol{font-size:6.3cqh;text-align:center}.hour-item b{font-size:inherit;font-weight:500}.hour-item span:last-child{color:#aaa}
+.calendar{gap:2cqh}.calendar .date-num{font-size:min(23cqh,47cqw);letter-spacing:.015em}.calendar .weekday{white-space:nowrap}.calendar .cal-head{gap:4cqw}.calendar-grid{font-size:min(6cqw,4.8cqh);gap:1cqh 0}.calendar-grid span{padding:0}.calendar .weekday{font-size:6cqh}
+#dial{width:min(100cqw,100cqh);height:min(100cqw,100cqh);flex:none}
+.analog.active~.dots{left:auto;right:0;transform:none}
+.dots{opacity:0;bottom:0}.panel:hover .dots,.dots:focus-within{opacity:1}
+.settings-toggle{top:0;right:0;opacity:.5;font-size:17px;width:44px;height:38px}
+.settings{top:38px;right:0;max-width:92%;background:#151515;border-color:#333;align-items:center;max-height:82%;overflow:auto;color:white}
+.settings button{color:white}.settings .swatch{background:var(--sw);border:5px solid #151515;border-radius:50%;padding:0;width:40px;height:40px}.swatch[aria-pressed=true]{outline:1px solid white}
+#custom{width:36px;height:36px;border:0;background:none}.source{font-size:12px;width:100%;padding:5px}#status{bottom:0}
+@media(orientation:portrait){main{width:100dvh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg);padding:5vw max(5dvh,env(safe-area-inset-bottom)) 5vw max(5dvh,env(safe-area-inset-top))}main{column-gap:3dvh}.panel+.panel{padding-left:0}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}}
+
+#right .date-line{font-size:min(12.1cqw,8.4cqh);letter-spacing:.025em;gap:.52em;font-variant-numeric:tabular-nums}
+#right .temp{letter-spacing:.005em;font-size:min(25cqw,19cqh)}
+#right .weather-main{gap:7cqw;margin-top:3cqh}
+#right .summary{letter-spacing:.04em;word-spacing:.14em}
+#right .range{letter-spacing:.025em;word-spacing:.24em;gap:9cqw;padding-top:2.6cqh;font-size:min(7.4cqw,5.6cqh)}
+#right .hour-item{letter-spacing:.025em}#right .hour-item span:first-child{word-spacing:.48em}
+#right .calendar-grid{row-gap:1.5cqh;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#right .cal-head{gap:5cqw}#right .weekday{font-size:min(9cqw,6cqh);letter-spacing:.04em}
+.calendar.browsing .cal-head{display:none}.calendar.browsing .calendar-grid{row-gap:3cqh;font-size:min(7cqw,5.5cqh)}
+#todayButton{background:none;border:1px solid var(--line);color:var(--ink);font:inherit;border-radius:24px;padding:.3em .7em;cursor:pointer}
+#right .temp,#right .range,#right .hour-item,#right .hour-item span:last-child{color:var(--ink)}
+#right .hour-item span:last-child{opacity:.78}
+#right .holiday{color:#ff565d}
+#right .today.holiday{background:#ff565d;color:#000}
+.settings label{font-size:14px;margin-inline:4px}
+#settings{width:min(92%,520px);gap:6px}
+#settings .swatch{width:34px;min-height:34px;height:34px}
+#settings button:not(.swatch){padding:7px 10px}
+#right .calendar{gap:6cqh}
+.calendar-heading{width:100%;display:flex;align-items:center;justify-content:space-between;white-space:pre;letter-spacing:.025em;word-spacing:.18em;font-size:min(14cqw,10cqh);font-weight:600;font-variant-numeric:tabular-nums}
+#right .calendar-grid{font-size:min(7.4cqw,5.8cqh);row-gap:2.5cqh;line-height:1.25}
+#right .saturday{color:#619bff}
+#right .today.saturday{color:#000;background:#619bff}
+#right #todayButton{font-size:min(7cqw,5cqh)}
+#right .date-line{justify-content:space-between;width:100%;font-size:min(14cqw,10cqh);gap:0}
+
+.flip-view{flex-direction:row;gap:min(3cqw,6cqh);--size:min(48cqw,84cqh)}
+.flip-card{position:relative;width:var(--size);height:var(--size);perspective:calc(var(--size)*3.5);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.flip-card::after{content:"";position:absolute;top:50%;left:0;right:0;height:max(1px,calc(var(--size)*.009));transform:translateY(-50%);background:#050505;z-index:5;pointer-events:none}
+.leaf{position:absolute;inset:0 0 auto;height:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--size)*.075) calc(var(--size)*.075) 0 0;background:linear-gradient(#1e1e20,#171719);transform-origin:bottom}
+.leaf.bottom{top:50%;border-radius:0 0 calc(var(--size)*.075) calc(var(--size)*.075);background:linear-gradient(#1d1d1f,#19191b);transform-origin:top}
+.leaf strong{position:absolute;top:0;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;transform:scaleX(.69);font-size:calc(var(--size)*1.02);font-weight:700;line-height:1;letter-spacing:.016em;padding-left:.016em}
+.bottom strong{top:-100%}
+.leaf small{position:absolute;left:5%;bottom:7%;font-size:calc(var(--size)*.075);line-height:1;font-weight:700}
+.leaf.turn{z-index:2;animation:fold .25s ease-in both}.leaf.bottom.turn{z-index:3;animation:unfold .29s .25s ease-out both}
+@keyframes fold{from{transform:rotateX(0)}to{transform:rotateX(-90deg);filter:brightness(.45)}}
+@keyframes unfold{from{transform:rotateX(90deg);filter:brightness(.55)}to{transform:rotateX(0)}}
+
+.bus-view{align-items:stretch;gap:4cqh;justify-content:center}.bus-head{font-size:min(9cqw,7cqh);font-weight:600;white-space:nowrap}.bus-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:3cqh;gap:2cqw}.bus-num{font-size:min(14cqw,11cqh);font-weight:600;letter-spacing:.02em}.bus-arr{text-align:right;font-size:min(12cqw,9cqh);font-weight:600}.bus-next,.bus-status{font-size:min(6cqw,4cqh);opacity:.75}.bus-arr.soon{color:#ffc379}.bus-status{line-height:1.4}.bus-view button{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+
+#left .date-line{position:absolute;top:4cqh;left:0;right:0;justify-content:flex-start;gap: .65em;font-size:min(6.667cqw,9cqh);letter-spacing:.025em;z-index:2}
+#left .view{padding-top:12cqh}
+#right .weather{height:92%;justify-content:space-between;gap:3cqh}
+.bus-view{display:flex;flex-direction:column;gap:2cqh;width:100%;min-height:0}
+.bus-head{font-size:min(7cqw,5cqh)}
+.bus-row{padding-top:1.4cqh;gap:2cqw;align-items:baseline}
+.bus-num{font-size:min(11cqw,8cqh)}
+.bus-arr{font-size:min(8cqw,6cqh);overflow-wrap:anywhere}
+.bus-next,.bus-status{font-size:min(5.5cqw,3.5cqh);text-align:right}
+.bus-status{text-align:left}
+.weather-bottom{display:flex;flex-direction:column;gap:2cqh;border-top:1px solid var(--line);padding-top:2cqh}
+#right .weather-main{margin-top:0;gap:5cqw}
+#right .temp{font-size:min(23cqw,15cqh)}
+#right .range{padding-top:1cqh;gap:5cqw}
+#right .summary{font-size:min(8cqw,5cqh)}
+
+#right .bus-view{background:#fff;color:#111;border-radius:10px;padding:3cqh 4cqw;gap:1.5cqh;flex-shrink:0;box-sizing:border-box}
+#right .bus-head{font-size:min(7cqw,4.8cqh);font-weight:750;letter-spacing:-.035em}
+#right .bus-row{border-color:#ddd;padding-top:1.5cqh;align-items:center}
+#right .bus-num{font-size:min(14cqw,10cqh);font-weight:800;letter-spacing:-.045em}
+#right .bus-arr{font-size:min(11cqw,8cqh);font-weight:800;letter-spacing:-.05em;line-height:1.05}
+#right .bus-arr.soon{color:var(--d-urgent,#bd301e)}
+#right .bus-next,#right .bus-status{color:#444;opacity:1;font-weight:500;font-size:min(5cqw,3.2cqh)}
+#right .weather{gap:2cqh;height:96%}
+#right .weather-bottom{border-top:0;padding-top:0;gap:1cqh}
+
+#right .bus-view{background:rgba(255,255,255,var(--bus-alpha,1));color:var(--bus-ink,#111)}
+#right .bus-next,#right .bus-status{color:inherit;opacity:.8}
+#right .bus-row{border-color:currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent)}
+#right .bus-num{display:flex;align-items:center;gap:1.6cqw;white-space:nowrap;font-size:min(12cqw,10cqh)}
+.bus-icon{width:6cqw;height:6cqw;flex:none;stroke:var(--route-color);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#busOpacity{accent-color:#a5cc94;width:110px;touch-action:auto}#busOpacityValue{font-size:13px;color:white}
+
+#settings .bus-color-option{display:flex;align-items:center;gap:8px;flex:0 0 100%;padding:8px 0;border-top:1px solid #333;border-bottom:1px solid #333}
+#settings .bus-color-option label{white-space:nowrap}#settings .bus-color-option input{flex:1;min-width:0}#settings .bus-color-option output{min-width:42px;text-align:right}
+#weatherIcon.sun-moon{color:#FFD54A!important}
+
+/* Bus spacing refinement */
+#right .bus-view{padding-inline:9cqw;gap:2cqh}
+#right .bus-head{letter-spacing:.025em}
+#right .bus-num{letter-spacing:.035em;gap:2.5cqw}
+#right .bus-arr{letter-spacing:.025em;line-height:1.15}
+#right .bus-row{gap:3cqw;padding-top:2cqh}
+#right .bus-next,#right .bus-status{letter-spacing:.025em;line-height:1.3}
+
+#right .bus-head{display:flex;align-items:baseline;justify-content:space-between;gap:2cqw;min-width:0}
+.bus-stop-label{flex:none}.bus-note{font-size:.65em;font-weight:650;text-align:right;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#settings .bus-note-option{display:flex;align-items:center;gap:8px;flex:0 0 100%;padding:6px 0}#settings .bus-note-option input{flex:1;min-width:0;background:#222;color:#fff;border:1px solid #555;border-radius:5px;padding:7px;font:inherit;touch-action:auto}
+
+#right .weather{gap:1.1cqh}
+#right .bus-view{padding-block:1.1cqh;gap:.75cqh}
+#right .bus-row{padding-top:.75cqh}
+#right .bus-num{font-size:min(10cqw,7cqh)}
+#right .bus-arr{font-size:min(9cqw,6cqh)}
+#right .bus-head{font-size:min(6cqw,4cqh)}
+#right .train-view .bus-num{font-size:min(8cqw,6cqh)}
+#right .train-view .bus-icon{stroke:#747F00}
+#right .train-view .bus-next{font-size:min(5cqw,3cqh)}
+
+/* Center the right-hand content as one group, with compact transit spacing. */
+#right .weather{justify-content:center;gap:0}
+#right .weather > .bus-view + .train-view{margin-top:.55cqh}
+#right .weather > .weather-bottom{margin-top:2cqh;flex-shrink:0}
+
+/* Uniform card padding on all four sides */
+#right .bus-view{padding:clamp(8px,3cqh,18px)}
+
+/* Live design controls, isolated from the transit and weather logic. */
+main{--logical-w:1vw;--logical-h:1vh;grid-template-columns:minmax(0,var(--d-left,60fr)) minmax(0,var(--d-right,40fr));column-gap:calc(var(--d-colgap,3) * var(--logical-w));padding:calc(var(--d-my,5) * var(--logical-h)) max(calc(var(--d-mx,5) * var(--logical-w)),env(safe-area-inset-right)) calc(var(--d-my,5) * var(--logical-h)) max(calc(var(--d-mx,5) * var(--logical-w)),env(safe-area-inset-left));background:var(--d-bg,#000)}
+@media(orientation:portrait){main{--logical-w:1dvh;--logical-h:1vw;padding:calc(var(--d-my,5) * var(--logical-h)) max(calc(var(--d-mx,5) * var(--logical-w)),env(safe-area-inset-bottom)) calc(var(--d-my,5) * var(--logical-h)) max(calc(var(--d-mx,5) * var(--logical-w)),env(safe-area-inset-top));column-gap:calc(var(--d-colgap,3) * var(--logical-w))}}
+#left .date-line{font-size:calc(min(6.667cqw,9cqh) * var(--d-date,1));letter-spacing:var(--d-date-track,.025em);font-weight:var(--d-date-weight,600);justify-content:var(--d-date-align,flex-start)}
+#left .digital #numbers,#left .analog #dial,#left .flip-view .flip-card{scale:var(--d-clock,1)}
+#right .weather{justify-content:var(--d-align,center);gap:0}
+#right .bus-view{padding:var(--d-pt,10px) var(--d-pr,10px) var(--d-pb,10px) var(--d-pl,10px);gap:var(--d-rowgap,3px);border-radius:var(--d-radius,10px);background:rgba(var(--d-card-rgb,255,255,255),var(--bus-alpha,1));color:var(--d-card-ink,var(--bus-ink,#111));border:var(--d-border,0px) solid var(--d-border-color,#777)}
+#right .weather > .bus-view + .train-view{margin-top:var(--d-cardgap,2px)}
+#right .weather > .weather-bottom{margin-top:var(--d-weathergap,7px)}
+#right .bus-row{padding-top:var(--d-rowgap,3px);gap:var(--d-hgap,8px)}
+#right .bus-num{font-size:calc(min(10cqw,7cqh) * var(--d-transit,1));font-weight:var(--d-weight,800);letter-spacing:var(--d-track,.035em);gap:var(--d-icongap,6px)}
+#right .train-view .bus-num{font-size:calc(min(8cqw,6cqh) * var(--d-transit,1))}
+#right .bus-arr{font-size:calc(min(9cqw,6cqh) * var(--d-transit,1));font-weight:var(--d-weight,800);letter-spacing:var(--d-track,.035em)}
+#right .bus-head{font-size:calc(min(6cqw,4cqh) * var(--d-heading,1));letter-spacing:var(--d-heading-track,.025em)}
+#right .bus-next,#right .bus-status,#right .train-view .bus-next{font-size:calc(min(5cqw,3.2cqh) * var(--d-detail,1));line-height:1.25}
+#right .temp{font-size:calc(min(23cqw,15cqh) * var(--d-weather,1))}
+#right .weather-icon{font-size:calc(min(21cqw,15cqh) * var(--d-weather,1))}
+#right .summary{font-size:calc(min(8cqw,5cqh) * var(--d-weather,1))}
+#right .range{font-size:calc(min(7.4cqw,5.6cqh) * var(--d-weather,1))}
+#right .bus-view:not(.train-view) .bus-row:nth-child(2) .bus-icon{stroke:var(--d-green,#53a83e)}
+#right .bus-view:not(.train-view) .bus-row:nth-child(3) .bus-icon{stroke:var(--d-blue,#3879df)}
+#right .train-view .bus-icon{stroke:var(--d-olive,#747f00)}
+#weatherIcon svg{fill:var(--d-sun,#FFD54A)!important}
+main[data-hide-date="true"] #left .date-line,main[data-hide-bus="true"] #right .bus-view:not(.train-view),main[data-hide-train="true"] #right .train-view,main[data-hide-weather="true"] #right .weather-bottom,main[data-hide-status="true"] #right .bus-status,main[data-hide-next="true"] #right .bus-next{display:none!important}
+main[data-hide-bus="true"] #right .weather>.train-view{margin-top:0}
+main[data-hide-bus="true"][data-hide-train="true"] #right .weather>.weather-bottom{margin-top:0}
+#designEditor{position:absolute;z-index:20;top:7px;bottom:7px;left:7px;width:min(330px,49%);display:none;flex-direction:column;background:#18191b;color:#f6f6f6;border:1px solid #45464a;border-radius:12px;box-shadow:0 8px 30px #0009;font:13px/1.35 "Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;touch-action:auto;overflow:hidden}
+#designEditor.open{display:flex}#designEditor.on-right{left:auto;right:7px}
+#designEditor header{padding:12px 12px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #37383b}
+#designEditor header strong{font-size:15px}#designEditor header div{display:flex;gap:5px}
+#designEditor button{background:#2a2b2e;color:#fff;border:1px solid #48494d;border-radius:6px;padding:6px 9px;font:inherit;cursor:pointer}
+#designEditor button:focus-visible,#designEditor input:focus-visible,#designEditor select:focus-visible{outline:2px solid #a5cc94;outline-offset:2px}
+#designEditor .edit-scroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:0 12px 10px;touch-action:pan-y}
+#designEditor details{border-bottom:1px solid #37383b;padding:10px 0}
+#designEditor summary{cursor:pointer;font-size:13px;font-weight:700;padding:2px 0 6px;color:#eee}
+#designEditor .edit-row{display:grid;grid-template-columns:minmax(64px,1fr) minmax(40px,1fr) 52px;gap:6px;align-items:center;margin:8px 0;font-size:12px}
+#designEditor .edit-row input[type="range"]{width:100%;min-width:0;accent-color:#a5cc94;margin:0;touch-action:pan-y}
+#designEditor input[type="number"],#designEditor select{width:100%;min-width:0;font:inherit;color:#fff;background:#292a2d;border:1px solid #494a4c;border-radius:5px;padding:5px 3px;text-align:right}
+#designEditor .edit-simple{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0;font-size:12px}
+#designEditor .edit-simple select{width:112px}
+#designEditor input[type="checkbox"]{accent-color:#a5cc94;width:18px;height:18px}
+#designEditor input[type="color"]{width:46px;height:28px;border:none;padding:0;background:none}
+#designEditor footer{padding:9px 12px;border-top:1px solid #37383b;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#designEditor footer span{font-size:11px;color:#aaa}
+#designEditor .edit-hint{font-size:11px;color:#aaa;margin:6px 0 10px}
+
+#right .bus-view:not(.train-view) .bus-next{margin-top:var(--d-etagap,5px)}
+#right .bus-view:not(.train-view) .bus-arr.soon{color:var(--d-urgent,#bd301e)}
+</style>
 </head>
 <body style="--ink: #a5cc94; --accent: #a5cc94;">
 <main aria-label="데스크 시계">
@@ -20,14 +241,14 @@
 <div class="dots" aria-label="시계 변경"></div>
 </section>
 <section class="panel" id="right" aria-label="정보 위젯">
-<div class="view weather active" aria-hidden="false"><div class="bus-view"><div class="bus-head"><span class="bus-stop-label">사당동우체국 <span style="font-size:.55em;opacity:.7">20019</span></span><span class="bus-note" id="busNote"></span></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" style="--route-color:#53a83e" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 19v2m8-2v2M8 7h8M8 15h.01M16 15h.01"/></svg>5524</span><div><div class="bus-arr" id="bus5524">—</div><div class="bus-next" id="next5524">(—)</div></div></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" style="--route-color:#3879df" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 19v2m8-2v2M8 7h8M8 15h.01M16 15h.01"/></svg>643</span><div><div class="bus-arr" id="bus643">—</div><div class="bus-next" id="next643">(—)</div></div></div><div class="bus-status" id="busStatus">설정에서 교통 접속코드 입력</div></div><div class="bus-view train-view"><div class="bus-head"><span class="bus-stop-label">이수역 <span style="font-size:.55em;opacity:.7">내방역 방면</span></span><span class="bus-note" id="trainNote"></span></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M8 15h.01M16 15h.01M8 19l-3 3m11-3 3 3"/></svg>7호선</span><div><div class="bus-arr" id="trainArrival">—</div><div class="bus-next" id="trainNext">다음 —</div></div></div><div class="bus-status" id="trainStatus">설정에서 교통 접속코드 입력</div></div><div class="weather-bottom"><div><div class="weather-main"><span id="temp" class="temp">0°</span><span id="weatherIcon" class="weather-icon sun-moon">☾</span></div></div><div><div class="summary" id="condition">서울 · 맑음</div><div class="range"><span id="high">최고 3°</span><span id="low">최저 -6°</span></div></div></div></div>
+<div class="view weather active" aria-hidden="false"><div class="bus-view"><div class="bus-head"><span class="bus-stop-label">사당동우체국 <span style="font-size:.55em;opacity:.7">20019</span></span><span class="bus-note" id="busNote"></span></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" style="--route-color:#53a83e" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 19v2m8-2v2M8 7h8M8 15h.01M16 15h.01"/></svg>5524</span><div><div class="bus-arr" id="bus5524">—</div><div class="bus-next" id="next5524">(—)</div></div></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" style="--route-color:#3879df" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 19v2m8-2v2M8 7h8M8 15h.01M16 15h.01"/></svg>643</span><div><div class="bus-arr" id="bus643">—</div><div class="bus-next" id="next643">(—)</div></div></div><div class="bus-status" id="busStatus">설정에서 API 키 입력</div></div><div class="bus-view train-view"><div class="bus-head"><span class="bus-stop-label">이수역 <span style="font-size:.55em;opacity:.7">내방역 방면</span></span><span class="bus-note" id="trainNote"></span></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M8 15h.01M16 15h.01M8 19l-3 3m11-3 3 3"/></svg>7호선</span><div><div class="bus-arr" id="trainArrival">—</div><div class="bus-next" id="trainNext">다음 —</div></div></div><div class="bus-status" id="trainStatus">설정에서 지하철 API 키 입력</div></div><div class="weather-bottom"><div><div class="weather-main"><span id="temp" class="temp">0°</span><span id="weatherIcon" class="weather-icon sun-moon">☾</span></div></div><div><div class="summary" id="condition">서울 · 맑음</div><div class="range"><span id="high">최고 3°</span><span id="low">최저 -6°</span></div></div></div></div>
 <div class="view hourly" aria-hidden="true"><div class="eyebrow"><span>SEOUL</span><span>7일 예보</span></div><div class="hour-list" id="hoursWeather"><div class="hour-item"><span class="holiday">일 20</span><span class="symbol" aria-label="흐림">☁</span><b>3°</b><span>-6°</span></div><div class="hour-item"><span class="">월 21</span><span class="symbol" aria-label="흐림">☁</span><b>3°</b><span>-5°</span></div><div class="hour-item"><span class="">화 22</span><span class="symbol" aria-label="구름 조금">☁</span><b>7°</b><span>-2°</span></div><div class="hour-item"><span class="">수 23</span><span class="symbol" aria-label="흐림">☁</span><b>9°</b><span>2°</span></div><div class="hour-item"><span class="">목 24</span><span class="symbol" aria-label="안개">≋</span><b>6°</b><span>-1°</span></div><div class="hour-item"><span class="holiday">금 25</span><span class="symbol" aria-label="눈">❄</span><b>3°</b><span>-10°</span></div><div class="hour-item"><span class="saturday">토 26</span><span class="symbol" aria-label="맑음">☀</span><b>-7°</b><span>-13°</span></div></div><div id="hourStatus"></div></div>
 <div class="view calendar" aria-hidden="true"><div class="calendar-heading"><span id="calendarTitle">2026.12.20</span><span id="calendarDay">일</span><button id="todayButton" hidden="">오늘</button></div><div class="calendar-grid" id="calendarGrid"><span class="holiday">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="saturday">토</span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="saturday">5</span><span class="holiday">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="saturday">12</span><span class="holiday">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="saturday">19</span><span class="today holiday">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="holiday">25</span><span class="saturday">26</span><span class="holiday">27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>
 <div class="dots" aria-label="정보 위젯 변경"></div>
 </section>
 
 <button class="settings-toggle" id="settingsToggle" aria-label="설정" aria-expanded="false">•••</button>
-<div class="settings" id="settings"><label for="custom">전체 컬러</label><input id="custom" type="color" aria-label="직접 색상 선택"><div class="bus-color-option"><label for="busOpacity">버스 배경</label><input id="busOpacity" type="range" min="0" max="100" value="100" step="5"><output id="busOpacityValue">100%</output></div><div class="bus-note-option"><label for="busNoteInput">버스 문구</label><input id="busNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><div class="bus-note-option"><label for="trainNoteInput">지하철 문구</label><input id="trainNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><button id="designOpen">디자인 편집</button><button id="format">12H</button><button id="awake">유지 중</button><button id="busKey">교통 접속코드</button><button id="busRefresh">버스 새로고침</button><button id="trainRefresh">지하철 새로고침</button><button id="refresh">날씨 새로고침</button><button id="updateClock">최신 버전 불러오기</button><div class="source">서울 · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <span id="updated">기준 20:00</span></div></div>
+<div class="settings" id="settings"><label for="custom">전체 컬러</label><input id="custom" type="color" aria-label="직접 색상 선택"><div class="bus-color-option"><label for="busOpacity">버스 배경</label><input id="busOpacity" type="range" min="0" max="100" value="100" step="5"><output id="busOpacityValue">100%</output></div><div class="bus-note-option"><label for="busNoteInput">버스 문구</label><input id="busNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><div class="bus-note-option"><label for="trainNoteInput">지하철 문구</label><input id="trainNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><button id="designOpen">디자인 편집</button><button id="format">12H</button><button id="awake">유지 중</button><button id="busKey">버스 API 설정</button><button id="busRefresh">버스 새로고침</button><button id="trainKey">지하철 API 설정</button><button id="trainRefresh">지하철 새로고침</button><button id="refresh">날씨 새로고침</button><div class="source">서울 · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <span id="updated">기준 20:00</span></div></div>
 <aside id="designEditor" aria-label="디자인 편집" aria-hidden="true"><header><strong>Design</strong><div><button type="button" id="designSide" aria-label="편집 패널 반대편으로 이동">⇄</button><button type="button" id="designDone">완료</button></div></header><div class="edit-scroll" id="designControls"></div><footer><span id="designSaved">자동 저장</span><button type="button" id="designReset">디자인 초기화</button></footer></aside><div id="status" role="status"></div>
 </main><script>
 const $=id=>document.getElementById(id);
@@ -193,7 +414,7 @@ $('settingsToggle').onclick=()=>{const open=$('settings').classList.toggle('open
 document.querySelector('main').addEventListener('pointerdown',e=>{if(!e.target.closest('.settings,.settings-toggle')){$('settings').classList.remove('open');$('settingsToggle').setAttribute('aria-expanded','false')}});
 $('format').onclick=()=>{format24=!format24;$('format').textContent=format24?'24H':'12H';try{localStorage.setItem('format',format24?'24':'12')}catch{}tick()};
 $('awake').onclick=keepAwake;$('refresh').onclick=()=>{setStatus('날씨 갱신 중');loadWeather()};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake();loadWeather()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake();loadWeather();loadBus()}});
 
 
 let busOpacity=100;try{const saved=localStorage.getItem('stillBusOpacity');if(saved!==null)busOpacity=Math.max(0,Math.min(100,Number(saved)||0))}catch{}
@@ -206,11 +427,28 @@ $('busNoteInput').addEventListener('input',e=>{busNote=e.target.value;$('busNote
 let trainNote='';try{trainNote=localStorage.getItem('stillTrainNote')||''}catch{}
 $('trainNoteInput').value=trainNote;$('trainNote').textContent=trainNote;
 $('trainNoteInput').addEventListener('input',e=>{trainNote=e.target.value;$('trainNote').textContent=trainNote;try{localStorage.setItem('stillTrainNote',trainNote)}catch{}});
-setupPanel('left');setupPanel('right');applyTheme();$('format').textContent=format24?'24H':'12H';tick();setInterval(tick,500);loadWeather();setInterval(loadWeather,600000);keepAwake();
+let busKey='',busBusy=false;try{busKey=localStorage.getItem('stillBusKey')||''}catch{}
+$('busKey').onclick=()=>{const k=prompt('공공데이터포털 일반 인증키(Decoding)를 입력하세요. 이 브라우저에만 저장됩니다.',busKey);if(k===null)return;busKey=k.trim();try{localStorage.setItem('stillBusKey',busKey)}catch{}loadBus()};
+$('busRefresh').onclick=loadBus;
+const busCountdown={};
+function busSeconds(msg){const m=String(msg||'').match(/^(?:(\d+)분\s*)?(?:(\d+)초)?/);return m&&(m[1]!==undefined||m[2]!==undefined)?Number(m[1]||0)*60+Number(m[2]||0):null}
+function busLabel(msg,elapsed){const sec=busSeconds(msg);if(sec===null)return msg||'—';const n=Math.max(0,sec-elapsed);return n===0?'도착 예정':Math.floor(n/60)+'분 '+String(n%60).padStart(2,'0')+'초'}
+function busStops(msg, fallback){const m=String(msg||'').match(/(\d+)\s*(?:번째|정류장)\s*전/);const n=m?m[1]:fallback;return n!==undefined&&n!==null&&/^\d+$/.test(String(n))?String(n)+'번째 전':''}
+function busWithStops(msg,elapsed,stops){const label=busLabel(msg,elapsed), pos=busStops(msg,stops);return pos&&busSeconds(msg)!==null?label+' · '+pos:label}
+function renderBusCountdown(){for(const n of ['5524','643']){const a=busCountdown[n];if(!a)continue;const elapsed=Math.floor((Date.now()-a.at)/1000);const el=$('bus'+n);el.textContent=busWithStops(a.first,elapsed,a.firstStops);$('next'+n).textContent='('+busWithStops(a.next,elapsed,a.nextStops)+')';const sec=busSeconds(a.first);el.classList.toggle('soon',sec!==null?sec-elapsed<=180:/곧 도착|잠시 후/.test(a.first||''))}}
+setInterval(renderBusCountdown,1000);
+async function loadBus(){if(busBusy)return;if(!busKey){$('busStatus').textContent='설정에서 API 키 입력';return}busBusy=true;const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);try{const u=new URL('https://ws.bus.go.kr/api/rest/stationinfo/getStationByUid');u.searchParams.set('serviceKey',busKey);u.searchParams.set('arsId','20019');u.searchParams.set('resultType','json');const r=await fetch(u,{signal:abort.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();let rows;try{const j=JSON.parse(raw);if(String(j.msgHeader?.headerCd)!=='0')throw Error(j.msgHeader?.headerMsg||'API 오류');rows=j.msgBody?.itemList||[]}catch(e){if(!raw.trim().startsWith('<'))throw e;const x=new DOMParser().parseFromString(raw,'application/xml');if(x.querySelector('headerCd')?.textContent!=='0')throw Error(x.querySelector('headerMsg')?.textContent||'API 오류');rows=[...x.querySelectorAll('itemList')].map(n=>Object.fromEntries([...n.children].map(c=>[c.tagName,c.textContent])))}if(!Array.isArray(rows))rows=[rows];for(const n of ['5524','643']){const a=rows.find(v=>String(v.rtNm)===n);busCountdown[n]={first:a?.arrmsg1||'정보 없음',next:a?.arrmsg2||'—',at:Date.now()};renderBusCountdown();} $('busStatus').textContent='갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){for(const n of ['5524','643']){delete busCountdown[n];$('bus'+n).textContent='—';$('bus'+n).classList.remove('soon');$('next'+n).textContent='(—)'}$('busStatus').textContent='연결 실패 · API 승인/키 또는 브라우저 CORS 확인'}finally{clearTimeout(timer);busBusy=false}}
+setInterval(()=>{if(!document.hidden&&document.querySelector('.weather.active'))loadBus()},30000);
+setupPanel('left');setupPanel('right');applyTheme();$('format').textContent=format24?'24H':'12H';tick();setInterval(tick,500);loadWeather();loadBus();setInterval(loadWeather,600000);keepAwake();
 function weatherShape(el,symbol){el.textContent=symbol;if(symbol==='☀'||symbol==='☾'){el.innerHTML='<svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true" style="display:block;fill:#FFD54A">'+(symbol==='☀'?'<circle cx="16" cy="16" r="8"/><path d="M14 0h4v5h-4zM14 27h4v5h-4zM0 14h5v4H0zM27 14h5v4h-5zM3 6l3-3 4 4-3 3zM22 25l3-3 4 4-3 3zM22 7l4-4 3 3-4 4zM3 26l4-4 3 3-4 4z"/>':'<path d="M21 2A15 15 0 1 0 30 23 13 13 0 0 1 21 2Z"/>')+'</svg>'}}
 function decorateWeather(){const e=document.getElementById('weatherIcon');if(e&&!e.querySelector('svg')&&['☀','☾'].includes(e.textContent)){weatherShape(e,e.textContent)}}
 const weatherIconObserver=new MutationObserver(decorateWeather);weatherIconObserver.observe(document.getElementById('weatherIcon'),{childList:true,characterData:true,subtree:true});decorateWeather();
 
+let trainKey='',trainBusy=false;try{trainKey=localStorage.getItem('stillTrainKey')||''}catch{}
+$('trainKey').onclick=()=>{const k=prompt('서울 열린데이터광장 지하철 실시간 도착정보 인증키',trainKey);if(k===null)return;trainKey=k.trim();try{localStorage.setItem('stillTrainKey',trainKey)}catch{}loadTrain()};
+$('trainRefresh').onclick=loadTrain;
+async function loadTrain(){if(trainBusy)return;if(!trainKey){$('trainStatus').textContent='설정에서 지하철 API 키 입력';return}trainBusy=true;const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);try{const r=await fetch('https://swopenapi.seoul.go.kr/api/subway/'+encodeURIComponent(trainKey)+'/json/realtimeStationArrival/0/30/'+encodeURIComponent('이수'),{signal:abort.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.realtimeArrivalList))throw Error(j.errorMessage?.message||'응답 없음');const rows=j.realtimeArrivalList.filter(a=>String(a.subwayId)==='1007'&&(String(a.trainLineNm||'').includes('내방'))).sort((a,b)=>Number(a.barvlDt)-Number(b.barvlDt));const label=a=>a?(a.arvlMsg2||'정보 없음'):'—';$('trainArrival').textContent=label(rows[0]);$('trainNext').textContent='다음 '+label(rows[1]);$('trainStatus').textContent=rows.length?'갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'해당 방향 열차 정보 없음';}catch(e){$('trainArrival').textContent='—';$('trainNext').textContent='다음 —';$('trainStatus').textContent='연결 실패 · 인증키 또는 브라우저 확인'}finally{clearTimeout(timer);trainBusy=false}}
+loadTrain();setInterval(()=>{if(!document.hidden&&document.querySelector('.weather.active'))loadTrain()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadTrain()});
 </script>
 
 <script>
@@ -303,5 +541,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editor.classList.co
 sync();apply(false);
 })();
 </script>
-<script src="./transit.js?v=2026.12.20-final-1"></script>
 </body></html>
