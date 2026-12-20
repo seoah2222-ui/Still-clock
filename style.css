@@ -1,3 +1,4 @@
+
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{--bg:#0a0b0a;--ink:#d4d7c8;--dim:#8e9388;--line:#353a34;--accent:#b0bb9f;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;-webkit-tap-highlight-color:transparent}
 body[data-theme=warm]{--bg:#100e0c;--ink:#e7c49a;--dim:#a78b6c;--line:#4d3b30;--accent:#e4b078}
 body[data-theme=red]{--bg:#100707;--ink:#bd5148;--dim:#984941;--line:#4e2522;--accent:#d36355}
