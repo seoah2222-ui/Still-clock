@@ -1,11 +1,11 @@
-/* Still Clock — original transit server connection adapted to the latest UI.
+/* Still Clock — Cloudflare bus connection adapted to the latest UI.
    No API key or access code is stored in this file.
    Existing device-specific setup is preserved with stillTransitCode. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const previewMode=new URLSearchParams(location.search).has('preview');
-const API='https://still-clock-transit-seoah.seoah2222.chatgpt.site';
+const API='https://still-clock-bus.seoah2222.workers.dev';
 const KEY='stillTransitCode';
 let transitCode='', busBusy=false, lastRequestAt=null;
 const seoulHour = new Intl.DateTimeFormat('en-GB', {
