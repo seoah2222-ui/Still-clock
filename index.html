@@ -521,13 +521,32 @@ function setArrival(el,msg,elapsed,stops){
  el.replaceChildren();const time=document.createElement('span');time.textContent=label;el.append(time);
  if(pos&&busSeconds(msg)!==null){const detail=document.createElement('span');detail.className='stop-count';detail.textContent='∙ '+pos.replace('번째','개');el.append(detail)}
 }
-function renderBusCountdown(){
- if(Object.values(busCountdown).some(a=>Date.now()-a.at>=300000)){
-  clearBusData();
-  if($('busStatus').dataset.state==='ok')setBusStatus('stale','도착정보 만료 · 새로고침');
-  return;
+function mergeArrival(previous,msg,vehicle,at){
+ const text=String(msg||'—').trim();
+ const id=String(vehicle||'').trim();
+ if(previous&&previous.msg===text&&(!id||!previous.id||id===previous.id)){
+  return {...previous,id:id||previous.id};
  }
- for(const n of ['5524','643']){const a=busCountdown[n];if(!a)continue;const elapsed=Math.max(0,Math.floor((Date.now()-a.at)/1000));const el=$('bus'+n);setArrival(el,a.first,elapsed,a.firstStops);setArrival($('next'+n),a.next,elapsed,a.nextStops);const sec=busSeconds(a.first);el.classList.toggle('soon',sec!==null?sec-elapsed<=180:/곧 도착|잠시 후/.test(a.first||''))}}
+ return {msg:text,id,at};
+}
+function renderBusCountdown(){
+ let stale=false;
+ for(const n of ['5524','643']){
+  const a=busCountdown[n];if(!a)continue;
+  for(const [slot,element] of [['first',$('bus'+n)],['next',$('next'+n)]]){
+   const entry=a[slot];if(!entry)continue;
+   const elapsed=Math.max(0,Math.floor((Date.now()-entry.at)/1000));
+   const expired=elapsed>=300;
+   if(expired){element.textContent='—';stale=true;}
+   else setArrival(element,entry.msg,elapsed);
+   if(slot==='first'){
+    const sec=busSeconds(entry.msg);
+    element.classList.toggle('soon',!expired&&(sec!==null?sec-elapsed<=180:/곧 도착|잠시 후/.test(entry.msg)));
+   }
+  }
+ }
+ if(stale&&$('busStatus').dataset.state==='ok')setBusStatus('stale','일부 도착정보 갱신 지연');
+}
 setInterval(renderBusCountdown,1000);
 function setBusStatus(state,message){const el=$('busStatus');el.dataset.state=state;el.textContent=message}
 function clearBusData(){for(const n of ['5524','643']){delete busCountdown[n];$('bus'+n).textContent='—';$('bus'+n).classList.remove('soon');$('next'+n).textContent='—'}}
@@ -549,10 +568,14 @@ async function loadBus(){
   if(now-at>300000)throw Error('서버 도착정보 갱신 지연');
   for(const n of ['5524','643']){
    const a=rows.find(v=>String(v.rtNm||'').trim()===n);
-   busCountdown[n]={first:a?.arrmsg1||'정보 없음',next:a?.arrmsg2||'—',at:at};
+   const previous=busCountdown[n];
+   busCountdown[n]={
+    first:mergeArrival(previous?.first,a?.arrmsg1||'정보 없음',a?.vehId1,at),
+    next:mergeArrival(previous?.next,a?.arrmsg2||'—',a?.vehId2,at)
+   };
   }
-  renderBusCountdown();
   setBusStatus('ok','갱신 '+new Date(at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+  renderBusCountdown();
  }catch(e){
   clearBusData();
   let reason=e?.name==='AbortError'?'응답 시간 초과':e instanceof TypeError?'네트워크 또는 CORS 연결 실패':String(e?.message||'API 응답 오류').replace(/[<>]/g,'').slice(0,90);
