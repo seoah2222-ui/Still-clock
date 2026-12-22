@@ -7,32 +7,33 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<meta name="still-clock-version" content="20261220-2">
 <title>Still Clock</title>
-<link id="clockStyles" rel="stylesheet" href="./style.css?v=20261220-2">
+<meta name="still-clock-version" content="20261222-2">
+<link id="clockStyles" rel="stylesheet" href="./style.css?v=20261222-2">
 </head>
 <body style="--ink: #a5cc94; --accent: #a5cc94;">
 <main aria-label="데스크 시계">
 <section class="panel" id="left" aria-label="시계 위젯"><div class="date-line"><span id="clockDate">2026.12.20</span><span id="clockDay">일</span></div>
-<div class="view digital active" aria-hidden="false"><canvas id="numbers" role="img"  aria-label="PM 08:09" width="1881" height="1419"></canvas></div>
+<div class="view digital active" aria-hidden="false"><div id="numbers" role="img" aria-label="PM 12:14"><div id="clockPeriod">PM</div><div class="digital-time"><span class="time-cell"><span id="digitalHour">12</span></span><span class="time-colon" aria-hidden="true"><i></i><i></i></span><span class="time-cell"><span id="digitalMinute">14</span></span></div></div></div>
 <div class="view analog" aria-hidden="true"><canvas id="dial" width="1200" height="1200" aria-label="1부터 12까지 숫자가 있는 아날로그 시계"></canvas></div>
-<div class="view flip-view" id="flipView" role="timer" aria-hidden="true"><div class="flip-card" id="flipHour" aria-hidden="true"></div><div class="flip-card" id="flipMinute" aria-hidden="true"></div></div>
 <div class="dots" aria-label="시계 변경"></div>
 </section>
-<section class="panel" id="right" aria-label="정보 위젯">
-<div class="view weather active" aria-hidden="false"><div class="bus-view"><div class="bus-head"><span class="bus-stop-label">사당동우체국 <span style="font-size:.55em;opacity:.7">20019</span></span><span class="bus-note" id="busNote"></span></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" style="--route-color:#53a83e" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 19v2m8-2v2M8 7h8M8 15h.01M16 15h.01"/></svg>5524</span><div><div class="bus-arr" id="bus5524">—</div><div class="bus-next" id="next5524">(—)</div></div></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" style="--route-color:#3879df" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 19v2m8-2v2M8 7h8M8 15h.01M16 15h.01"/></svg>643</span><div><div class="bus-arr" id="bus643">—</div><div class="bus-next" id="next643">(—)</div></div></div><div class="bus-status" id="busStatus">설정에서 교통 접속코드 입력</div></div><div class="bus-view train-view"><div class="bus-head"><span class="bus-stop-label">이수역 <span style="font-size:.55em;opacity:.7">내방역 방면</span></span><span class="bus-note" id="trainNote"></span></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M8 15h.01M16 15h.01M8 19l-3 3m11-3 3 3"/></svg>7호선</span><div><div class="bus-arr" id="trainArrival">—</div><div class="bus-next" id="trainNext">다음 —</div></div></div><div class="bus-status" id="trainStatus">설정에서 교통 접속코드 입력</div></div><div class="weather-bottom"><div><div class="weather-main"><span id="temp" class="temp">0°</span><span id="weatherIcon" class="weather-icon sun-moon">☾</span></div></div><div><div class="summary" id="condition">서울 · 맑음</div><div class="range"><span id="high">최고 3°</span><span id="low">최저 -6°</span></div></div></div></div>
-<div class="view hourly" aria-hidden="true"><div class="eyebrow"><span>SEOUL</span><span>7일 예보</span></div><div class="hour-list" id="hoursWeather"><div class="hour-item"><span class="holiday">일 20</span><span class="symbol" aria-label="흐림">☁</span><b>3°</b><span>-6°</span></div><div class="hour-item"><span class="">월 21</span><span class="symbol" aria-label="흐림">☁</span><b>3°</b><span>-5°</span></div><div class="hour-item"><span class="">화 22</span><span class="symbol" aria-label="구름 조금">☁</span><b>7°</b><span>-2°</span></div><div class="hour-item"><span class="">수 23</span><span class="symbol" aria-label="흐림">☁</span><b>9°</b><span>2°</span></div><div class="hour-item"><span class="">목 24</span><span class="symbol" aria-label="안개">≋</span><b>6°</b><span>-1°</span></div><div class="hour-item"><span class="holiday">금 25</span><span class="symbol" aria-label="눈">❄</span><b>3°</b><span>-10°</span></div><div class="hour-item"><span class="saturday">토 26</span><span class="symbol" aria-label="맑음">☀</span><b>-7°</b><span>-13°</span></div></div><div id="hourStatus"></div></div>
-<div class="view calendar" aria-hidden="true"><div class="calendar-heading"><span id="calendarTitle">2026.12.20</span><span id="calendarDay">일</span><button id="todayButton" hidden="">오늘</button></div><div class="calendar-grid" id="calendarGrid"><span class="holiday">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="saturday">토</span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="saturday">5</span><span class="holiday">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="saturday">12</span><span class="holiday">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="saturday">19</span><span class="today holiday">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="holiday">25</span><span class="saturday">26</span><span class="holiday">27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>
+<section class="panel" id="right" aria-label="정보 위젯" data-page="0"><div id="rightFixedHeader"><div id="rightHeaderBus" class="right-heading-content"><span class="bus-stop-label">사당동 우체국 <span class="stop-id">20019</span></span><span class="bus-note" id="busNote"></span><button id="busRefreshMain" type="button" aria-label="버스 새로고침" title="버스 새로고침"><span aria-hidden="true">↻</span></button></div><div id="rightHeaderWeekly" class="right-heading-content">Weekly Forecast</div></div>
+<div class="view weather active" aria-hidden="false"><div class="bus-view"><div class="bus-row"><span class="bus-num"><span class="bus-icon figma-bus bus-5524" aria-hidden="true" style="--bus-mask:url(data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xOSA0LjAyMUMxOS4wMDMgMy44NzUgMTguOTkzIDIuNTU2IDE3LjcgMS4yODZDMTYuNDI3IDAuMDM2IDE1LjE0MyAwIDE1IDBINC45OTZDNC43NTcgMCAzLjUwMyAwLjA2MzAwMDEgMi4yODggMS4zMDJDMS4wMzYgMi41NzggMSAzLjg1OSAxIDRWN0gwVjEwSDFWMTZDMSAxNi43MzQgMS40MDYgMTcuMzczIDIgMTcuNzIxVjE5QzIgMTkuMjY1MiAyLjEwNTM2IDE5LjUxOTYgMi4yOTI4OSAxOS43MDcxQzIuNDgwNDMgMTkuODk0NiAyLjczNDc4IDIwIDMgMjBINEM0LjI2NTIyIDIwIDQuNTE5NTcgMTkuODk0NiA0LjcwNzExIDE5LjcwNzFDNC44OTQ2NCAxOS41MTk2IDUgMTkuMjY1MiA1IDE5VjE4SDE1VjE5QzE1IDE5LjI2NTIgMTUuMTA1NCAxOS41MTk2IDE1LjI5MjkgMTkuNzA3MUMxNS40ODA0IDE5Ljg5NDYgMTUuNzM0OCAyMCAxNiAyMEgxN0MxNy4yNjUyIDIwIDE3LjUxOTYgMTkuODk0NiAxNy43MDcxIDE5LjcwNzFDMTcuODk0NiAxOS41MTk2IDE4IDE5LjI2NTIgMTggMTlWMTcuNzIzQzE4LjMwMzQgMTcuNTQ5IDE4LjU1NTYgMTcuMjk4MSAxOC43MzExIDE2Ljk5NTZDMTguOTA2NyAxNi42OTMyIDE4Ljk5OTQgMTYuMzQ5NyAxOSAxNlYxMEgyMFY3SDE5VjQuMDIxWk03IDJIMTNWNEg3VjJaTTQuNSAxNkM0LjEwMjA0IDE1Ljk5OTkgMy43MjA0NCAxNS44NDE3IDMuNDM5MTMgMTUuNTYwMkMzLjE1NzgzIDE1LjI3ODcgMi45OTk4NyAxNC44OTcgMyAxNC40OTlDMy4wMDAxMyAxNC4xMDEgMy4xNTgzNSAxMy43MTk0IDMuNDM5ODQgMTMuNDM4MUMzLjcyMTMzIDEzLjE1NjggNC4xMDMwNCAxMi45OTg5IDQuNTAxIDEyLjk5OUM0Ljg5ODk2IDEyLjk5OTEgNS4yODA1NiAxMy4xNTczIDUuNTYxODcgMTMuNDM4OEM1Ljg0MzE3IDEzLjcyMDMgNi4wMDExMyAxNC4xMDIgNi4wMDEgMTQuNUM2LjAwMDg3IDE0Ljg5OCA1Ljg0MjY1IDE1LjI3OTYgNS41NjExNiAxNS41NjA5QzUuMjc5NjcgMTUuODQyMiA0Ljg5Nzk2IDE2LjAwMDEgNC41IDE2Wk05IDExSDNWNkg5VjExWk0xNS41IDE2QzE1LjEwMiAxNS45OTk5IDE0LjcyMDQgMTUuODQxNyAxNC40MzkxIDE1LjU2MDJDMTQuMTU3OCAxNS4yNzg3IDEzLjk5OTkgMTQuODk3IDE0IDE0LjQ5OUMxNC4wMDAxIDE0LjEwMSAxNC4xNTgzIDEzLjcxOTQgMTQuNDM5OCAxMy40MzgxQzE0LjcyMTMgMTMuMTU2OCAxNS4xMDMgMTIuOTk4OSAxNS41MDEgMTIuOTk5QzE1Ljg5OSAxMi45OTkxIDE2LjI4MDYgMTMuMTU3MyAxNi41NjE5IDEzLjQzODhDMTYuODQzMiAxMy43MjAzIDE3LjAwMTEgMTQuMTAyIDE3LjAwMSAxNC41QzE3LjAwMDkgMTQuODk4IDE2Ljg0MjcgMTUuMjc5NiAxNi41NjEyIDE1LjU2MDlDMTYuMjc5NyAxNS44NDIyIDE1Ljg5OCAxNi4wMDAxIDE1LjUgMTZaTTE3IDExSDExVjZIMTdWMTFaIiBmaWxsPSIjMTNERTAwIi8+Cjwvc3ZnPgo=)"></span>5524</span><div><div class="bus-arr" id="bus5524">—</div><div class="bus-next" id="next5524">(—)</div></div></div><div class="bus-row"><span class="bus-num"><span class="bus-icon figma-bus bus-643" aria-hidden="true" style="--bus-mask:url(data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xOSA0LjAyMUMxOS4wMDMgMy44NzUgMTguOTkzIDIuNTU2IDE3LjcgMS4yODZDMTYuNDI3IDAuMDM2IDE1LjE0MyAwIDE1IDBINC45OTZDNC43NTcgMCAzLjUwMyAwLjA2MzAwMDEgMi4yODggMS4zMDJDMS4wMzYgMi41NzggMSAzLjg1OSAxIDRWN0gwVjEwSDFWMTZDMSAxNi43MzQgMS40MDYgMTcuMzczIDIgMTcuNzIxVjE5QzIgMTkuMjY1MiAyLjEwNTM2IDE5LjUxOTYgMi4yOTI4OSAxOS43MDcxQzIuNDgwNDMgMTkuODk0NiAyLjczNDc4IDIwIDMgMjBINEM0LjI2NTIyIDIwIDQuNTE5NTcgMTkuODk0NiA0LjcwNzExIDE5LjcwNzFDNC44OTQ2NCAxOS41MTk2IDUgMTkuMjY1MiA1IDE5VjE4SDE1VjE5QzE1IDE5LjI2NTIgMTUuMTA1NCAxOS41MTk2IDE1LjI5MjkgMTkuNzA3MUMxNS40ODA0IDE5Ljg5NDYgMTUuNzM0OCAyMCAxNiAyMEgxN0MxNy4yNjUyIDIwIDE3LjUxOTYgMTkuODk0NiAxNy43MDcxIDE5LjcwNzFDMTcuODk0NiAxOS41MTk2IDE4IDE5LjI2NTIgMTggMTlWMTcuNzIzQzE4LjMwMzQgMTcuNTQ5IDE4LjU1NTYgMTcuMjk4MSAxOC43MzExIDE2Ljk5NTZDMTguOTA2NyAxNi42OTMyIDE4Ljk5OTQgMTYuMzQ5NyAxOSAxNlYxMEgyMFY3SDE5VjQuMDIxWk03IDJIMTNWNEg3VjJaTTQuNSAxNkM0LjEwMjA0IDE1Ljk5OTkgMy43MjA0NCAxNS44NDE3IDMuNDM5MTMgMTUuNTYwMkMzLjE1NzgzIDE1LjI3ODcgMi45OTk4NyAxNC44OTcgMyAxNC40OTlDMy4wMDAxMyAxNC4xMDEgMy4xNTgzNSAxMy43MTk0IDMuNDM5ODQgMTMuNDM4MUMzLjcyMTMzIDEzLjE1NjggNC4xMDMwNCAxMi45OTg5IDQuNTAxIDEyLjk5OUM0Ljg5ODk2IDEyLjk5OTEgNS4yODA1NiAxMy4xNTczIDUuNTYxODcgMTMuNDM4OEM1Ljg0MzE3IDEzLjcyMDMgNi4wMDExMyAxNC4xMDIgNi4wMDEgMTQuNUM2LjAwMDg3IDE0Ljg5OCA1Ljg0MjY1IDE1LjI3OTYgNS41NjExNiAxNS41NjA5QzUuMjc5NjcgMTUuODQyMiA0Ljg5Nzk2IDE2LjAwMDEgNC41IDE2Wk05IDExSDNWNkg5VjExWk0xNS41IDE2QzE1LjEwMiAxNS45OTk5IDE0LjcyMDQgMTUuODQxNyAxNC40MzkxIDE1LjU2MDJDMTQuMTU3OCAxNS4yNzg3IDEzLjk5OTkgMTQuODk3IDE0IDE0LjQ5OUMxNC4wMDAxIDE0LjEwMSAxNC4xNTgzIDEzLjcxOTQgMTQuNDM5OCAxMy40MzgxQzE0LjcyMTMgMTMuMTU2OCAxNS4xMDMgMTIuOTk4OSAxNS41MDEgMTIuOTk5QzE1Ljg5OSAxMi45OTkxIDE2LjI4MDYgMTMuMTU3MyAxNi41NjE5IDEzLjQzODhDMTYuODQzMiAxMy43MjAzIDE3LjAwMTEgMTQuMTAyIDE3LjAwMSAxNC41QzE3LjAwMDkgMTQuODk4IDE2Ljg0MjcgMTUuMjc5NiAxNi41NjEyIDE1LjU2MDlDMTYuMjc5NyAxNS44NDIyIDE1Ljg5OCAxNi4wMDAxIDE1LjUgMTZaTTE3IDExSDExVjZIMTdWMTFaIiBmaWxsPSIjMDA3QkZGIi8+Cjwvc3ZnPgo=)"></span>643</span><div><div class="bus-arr" id="bus643">—</div><div class="bus-next" id="next643">(—)</div></div></div><div class="bus-status" id="busStatus">설정에서 교통 접속코드 입력</div></div><div class="bus-view train-view"><div class="bus-head"><span class="bus-stop-label">이수역 <span style="font-size:.55em;opacity:.7">내방역 방면</span></span><span class="bus-note" id="trainNote"></span></div><div class="bus-row"><span class="bus-num"><svg class="bus-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M8 15h.01M16 15h.01M8 19l-3 3m11-3 3 3"/></svg>7호선</span><div><div class="bus-arr" id="trainArrival">—</div><div class="bus-next" id="trainNext">다음 —</div></div></div><div class="bus-status" id="trainStatus">설정에서 지하철 API 키 입력</div></div><div class="weather-bottom"><div class="summary" id="condition">방배동 ∙ 구름 조금</div><div class="weather-content"><div class="weather-main"><span id="temp" class="temp"><span id="tempValue">3</span><span class="degree">°</span></span><span id="weatherIcon" class="weather-icon sun-moon">☁</span></div><div class="range"><span>최고 <b id="high">7°</b></span><span>최저 <b id="low">-3°</b></span></div></div></div></div>
+<div class="view hourly" aria-hidden="true"><div class="hour-list" id="hoursWeather"><div class="hour-item"><span class="holiday">일 20</span><span class="symbol" aria-label="흐림">☁</span><b>3°</b><span>-6°</span></div><div class="hour-item"><span class="">월 21</span><span class="symbol" aria-label="흐림">☁</span><b>3°</b><span>-5°</span></div><div class="hour-item"><span class="">화 22</span><span class="symbol" aria-label="구름 조금">☁</span><b>7°</b><span>-2°</span></div><div class="hour-item"><span class="">수 23</span><span class="symbol" aria-label="흐림">☁</span><b>9°</b><span>2°</span></div><div class="hour-item"><span class="">목 24</span><span class="symbol" aria-label="안개">≋</span><b>6°</b><span>-1°</span></div><div class="hour-item"><span class="holiday">금 25</span><span class="symbol" aria-label="눈">❄</span><b>3°</b><span>-10°</span></div><div class="hour-item"><span class="saturday">토 26</span><span class="symbol" aria-label="맑음">☀</span><b>-7°</b><span>-13°</span></div></div><div id="hourStatus"></div></div>
+<div class="view calendar" aria-hidden="true"><div class="calendar-heading"><span id="calendarTitle">12월</span><span id="calendarDay" hidden>일</span><button id="todayButton" hidden="">오늘</button></div><div class="calendar-grid" id="calendarGrid"><span class="holiday">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="saturday">토</span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="saturday">5</span><span class="holiday">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="saturday">12</span><span class="holiday">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="saturday">19</span><span class="today holiday">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="holiday">25</span><span class="saturday">26</span><span class="holiday">27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>
 <div class="dots" aria-label="정보 위젯 변경"></div>
 </section>
 
 <button class="settings-toggle" id="settingsToggle" aria-label="설정" aria-expanded="false">•••</button>
-<div class="settings" id="settings"><label for="custom">전체 컬러</label><input id="custom" type="color" aria-label="직접 색상 선택"><div class="bus-color-option"><label for="busOpacity">버스 배경</label><input id="busOpacity" type="range" min="0" max="100" value="100" step="5"><output id="busOpacityValue">100%</output></div><div class="bus-note-option"><label for="busNoteInput">버스 문구</label><input id="busNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><div class="bus-note-option"><label for="trainNoteInput">지하철 문구</label><input id="trainNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><button id="designOpen">디자인 편집</button><button id="format">12H</button><button id="awake">유지 중</button><button id="busKey">교통 접속코드</button><button id="busRefresh">버스 새로고침</button><button id="trainRefresh">지하철 새로고침</button><button id="updateClock">최신 버전 불러오기</button><button id="refresh">날씨 새로고침</button><div class="source">서울 · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <span id="updated">기준 20:00</span></div></div>
-<aside id="designEditor" aria-label="디자인 편집" aria-hidden="true"><header><strong>Design</strong><div><button type="button" id="designSide" aria-label="편집 패널 반대편으로 이동">⇄</button><button type="button" id="designDone">완료</button></div></header><div class="edit-scroll" id="designControls"></div><footer><span id="designSaved">자동 저장</span><button type="button" id="designReset">디자인 초기화</button></footer></aside><div id="status" role="status"></div>
-</main><script>
+<div class="settings" id="settings"><div class="view-choice"><label for="clockViewSelect">시계 화면</label><select id="clockViewSelect"><option value="0">디지털 시계</option><option value="1">원형 시계</option></select></div><div class="view-choice"><label for="infoViewSelect">정보 화면</label><select id="infoViewSelect"><option value="0">오늘 날씨 · 버스</option><option value="1">7일 날씨</option><option value="2">달력</option></select></div><label for="custom">전체 컬러</label><input id="custom" type="color" aria-label="직접 색상 선택"><div class="bus-color-option"><label for="busOpacity">버스 배경</label><input id="busOpacity" type="range" min="0" max="100" value="100" step="5"><output id="busOpacityValue">100%</output></div><div class="bus-note-option"><label for="busNoteInput">버스 문구</label><input id="busNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><div class="bus-note-option"><label for="trainNoteInput">지하철 문구</label><input id="trainNoteInput" type="text" maxlength="40" placeholder="문구 입력" autocomplete="off"></div><button id="designOpen">디자인 편집</button><button id="previewMode">실시간 데이터로 전환</button><button id="format">12H</button><button id="awake">유지 중</button><button id="busKey">교통 접속코드 설정</button><button id="busRefresh">버스 새로고침</button><button id="trainKey">지하철 API 설정</button><button id="trainRefresh">지하철 새로고침</button><button id="refresh">날씨 새로고침</button><div class="source">방배동 · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <span id="updated">기준 20:00</span></div></div>
+<aside id="designEditor" aria-label="디자인 편집" aria-hidden="true"><header><strong>Design</strong><div><button type="button" id="designSide" aria-label="편집 패널 반대편으로 이동">⇄</button><button type="button" id="designDone">완료</button></div></header><div class="edit-scroll" id="designControls"></div><footer><span id="designSaved">자동 저장</span><button type="button" id="designReset">디자인 초기화</button></footer></aside><div id="status" role="status"></div><div id="previewBadge" hidden>버스 예시 데이터 · 설정에서 실시간 전환</div>
+</main><script src="./transit.js?v=20261222-2"></script>
+<script>
 const $=id=>document.getElementById(id);
+const previewMode=new URLSearchParams(location.search).has('preview');
 const palette=['#a5cc94','#fffaf1','#ffc379','#ff756a','#9ecbff','#d5b7ff','#ffaac8'];
-let theme=palette[0],format24=false,lock=null,weatherData=null,lastCalendar='';
+let theme='#ffffff',format24=false,lock=null,weatherData=null,lastCalendar='';
 try{theme=localStorage.getItem('clockColor')||theme;format24=localStorage.getItem('format')==='24'}catch{}
 function applyTheme(){document.body.style.setProperty('--ink',theme);document.body.style.setProperty('--accent',theme);$('custom').value=theme;document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===theme));try{localStorage.setItem('clockColor',theme)}catch{}tick()}
 palette.forEach((color,i)=>{let b=document.createElement('button');b.className='swatch';b.dataset.color=color;b.style.setProperty('--sw',color);b.setAttribute('aria-label',['그린','화이트','앰버','레드','블루','라벤더','핑크'][i]);b.onclick=()=>{theme=color;applyTheme()};$('settings').insertBefore(b,$('custom'))});
@@ -40,11 +41,27 @@ $('custom').oninput=e=>{theme=e.target.value;applyTheme()};
 function setStatus(msg){$('status').textContent=msg;clearTimeout(setStatus.timer);setStatus.timer=setTimeout(()=>$('status').textContent='',5000)}
 async function keepAwake(){if(!navigator.wakeLock){setStatus('자동 잠금을 안 함으로 설정해 주세요.');return}try{if(!lock||lock.released){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>$('awake').textContent='화면 유지')}$('awake').textContent='유지 중'}catch{setStatus('자동 잠금 설정을 확인해 주세요.')}}
 function setupPanel(id){
- const p=$(id),views=[...p.querySelectorAll('.view')],dots=p.querySelector('.dots');let index=0,start=null;
+ const p=$(id),views=[...p.querySelectorAll('.view')],dots=p.querySelector('.dots'),menu=$(id==='left'?'clockViewSelect':'infoViewSelect');let index=0,start=null,wheelLock=0,wheelX=0,wheelY=0;
  try{index=Number(localStorage.getItem(id+'V3Index'))||0}catch{}
- const buttons=views.map((_,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label',id==='left'?['디지털 시계','아날로그 시계','플립 시계'][i]:['오늘 날씨 및 버스','주간 예보','달력'][i]);b.onclick=()=>select(i);dots.append(b);return b});
- function select(i){requestAnimationFrame(tick);index=(i+views.length)%views.length;views.forEach((v,n)=>{v.classList.toggle('active',n===index);v.setAttribute('aria-hidden',String(n!==index))});buttons.forEach((b,n)=>b.setAttribute('aria-current',String(n===index)));try{localStorage.setItem(id+'V3Index',index)}catch{}}
+ const buttons=views.map((_,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label',id==='left'?['디지털 시계','아날로그 시계'][i]:['오늘 날씨 및 버스','주간 예보','달력'][i]);b.onclick=()=>select(i);dots.append(b);return b});
+ function select(i){requestAnimationFrame(tick);index=((Math.trunc(Number(i)||0)%views.length)+views.length)%views.length;views.forEach((v,n)=>{v.classList.toggle('active',n===index);v.setAttribute('aria-hidden',String(n!==index))});buttons.forEach((b,n)=>b.setAttribute('aria-current',String(n===index)));p.dataset.page=String(index);menu.value=String(index);try{localStorage.setItem(id+'V3Index',index)}catch{}}
  select(index);
+ menu.addEventListener('change',()=>{select(Number(menu.value));$('settings').classList.remove('open');$('settingsToggle').setAttribute('aria-expanded','false')});
+ p.tabIndex=0;
+ p.addEventListener('keydown',e=>{
+  if(e.target!==p)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}
+  else if(id==='right'&&views[index].classList.contains('calendar')&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();changeMonth(e.key==='ArrowDown'?1:-1)}
+ });
+ // Desktop trackpad: horizontal scrolling changes view, and vertical scrolling changes calendar month.
+ p.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaX)<Math.abs(e.deltaY)&&!(id==='right'&&views[index].classList.contains('calendar')))return;
+  e.preventDefault();
+  const now=Date.now();if(now<wheelLock)return;
+  wheelX+=e.deltaX;wheelY+=e.deltaY;
+  if(Math.abs(wheelX)>35&&Math.abs(wheelX)>Math.abs(wheelY)*1.2){select(index+(wheelX>0?1:-1));wheelLock=now+550;wheelX=wheelY=0}
+  else if(id==='right'&&views[index].classList.contains('calendar')&&Math.abs(wheelY)>45&&Math.abs(wheelY)>Math.abs(wheelX)*1.2){changeMonth(wheelY>0?1:-1);wheelLock=now+550;wheelX=wheelY=0}
+ },{passive:false});
  p.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;start={x:e.clientX,y:e.clientY};try{p.setPointerCapture(e.pointerId)}catch{}});
  p.addEventListener('pointerup',e=>{
  if(!start)return;
@@ -63,7 +80,7 @@ function drawDial(d){
 const canvas=$('dial'),ctx=canvas.getContext('2d'),size=500,c=250;
 const cs=getComputedStyle(document.body),ink=cs.getPropertyValue('--ink').trim(),dim=cs.getPropertyValue('--dim').trim(),accent=cs.getPropertyValue('--accent').trim();
 ctx.setTransform(canvas.width/size,0,0,canvas.height/size,0,0);ctx.clearRect(0,0,size,size);ctx.save();ctx.translate(c,c);
-ctx.font='600 46px Helvetica Neue, Arial, sans-serif';ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';
+ctx.font='600 46px Pretendard, sans-serif';ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';
 for(let i=1;i<=12;i++){let a=i*Math.PI/6;ctx.fillText(String(i),Math.sin(a)*178,-Math.cos(a)*178)}
 function hand(angle,length,width,color,back){ctx.save();ctx.rotate(angle);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,back);ctx.lineTo(0,-length);ctx.stroke();ctx.restore()}
 let s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
@@ -106,42 +123,26 @@ function calendar(now){
  const key=now.toDateString()+'|'+d.toDateString();if(key===lastCalendar)return;lastCalendar=key;
 $('todayButton').hidden=!monthCursor;
 $('calendarGrid').parentElement.classList.toggle('browsing',!!monthCursor);
-const heading=dateLabel(d);
-$('calendarTitle').textContent=monthCursor?heading.date.slice(0,7):heading.date;
-$('calendarDay').hidden=!!monthCursor;$('calendarDay').textContent=heading.day;
+$('calendarTitle').textContent=(d.getMonth()+1)+'월';
+$('calendarDay').hidden=true;
 const holidays=koreanHolidays(d.getFullYear());
 const red=n=>holidays.has((d.getMonth()+1)*100+n)||new Date(d.getFullYear(),d.getMonth(),n).getDay()===0;
 
 const grid=$('calendarGrid');grid.replaceChildren();const first=new Date(d.getFullYear(),d.getMonth(),1).getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
 for(const label of ['일','월','화','수','목','금','토',...Array(first).fill(''),...Array.from({length:days},(_,i)=>i+1)]){const cell=document.createElement('span');cell.textContent=label;if(!monthCursor&&label===d.getDate())cell.className='today';if(label==='일'||(typeof label==='number'&&red(label)))cell.classList.add('holiday');else if(label==='토'||(typeof label==='number'&&(first+label-1)%7===6))cell.classList.add('saturday');grid.append(cell)}
 }
-const zero='M30 0 Q59 0 59 30 V70 Q59 100 30 100 Q1 100 1 70 V30 Q1 0 30 0Z M30 18 Q19 18 19 31 V69 Q19 82 30 82 Q41 82 41 69 V31 Q41 18 30 18Z';
-const six='M58 27 H40 Q39 17 30 17 Q19 17 19 32 V42 Q24 36 35 36 Q59 36 59 65 V70 Q59 100 30 100 Q1 100 1 69 V32 Q1 0 30 0 Q56 0 58 27Z M30 53 Q19 53 19 66 V70 Q19 83 30 83 Q41 83 41 70 V66 Q41 53 30 53Z';
-const shapes=[
-zero,
-'M6 20 L28 1 H43 V99 H24 V25 L6 40Z',
-'M1 30 Q3 0 31 0 Q59 0 59 26 Q59 38 50 50 L26 81 H59 V99 H2 V83 L34 41 Q40 33 40 27 Q40 18 30 18 Q20 18 20 30Z',
-'M2 28 Q3 0 30 0 Q58 0 58 26 Q58 41 47 48 Q59 54 59 71 Q59 100 30 100 Q2 100 1 71 H20 Q21 82 30 82 Q41 82 41 70 Q41 58 28 58 H21 V41 H28 Q40 41 40 29 Q40 18 30 18 Q21 18 20 28Z',
-'M30 1 H53 V61 H60 V78 H53 V99 H35 V78 H0 V62Z M35 61 V29 L19 61Z',
-'M4 1 H56 V19 H21 L20 39 Q25 35 35 35 Q59 35 59 65 V70 Q59 100 30 100 Q3 100 1 72 H20 Q21 82 30 82 Q41 82 41 69 V65 Q41 52 30 52 Q23 52 20 58 H2Z',
-six,
-'M1 1 H59 V18 L29 99 H9 L39 19 H1Z',
-'M30 0 Q59 0 59 28 Q59 42 47 49 Q60 55 60 72 Q60 100 30 100 Q0 100 0 72 Q0 55 13 49 Q1 42 1 28 Q1 0 30 0Z M30 18 Q19 18 19 29 Q19 40 30 40 Q41 40 41 29 Q41 18 30 18Z M30 58 Q18 58 18 70 Q18 82 30 82 Q42 82 42 70 Q42 58 30 58Z',
-six].map(path=>new Path2D(path));
 function digits(str,period){
- const c=$('numbers'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
- const key=[str,period,w,h,theme].join();if(c.dataset.key===key)return;
- c.dataset.key=key;c.setAttribute('aria-label',(period+' '+str).trim());
- c.width=w*3;c.height=h*3;
- const g=c.getContext('2d'),scale=Math.min(w/300,h/(period?156:110));
- g.scale(3,3);g.translate((w-300*scale)/2,(h-100*scale)/2);g.scale(scale,scale);g.fillStyle=theme;
- if(period){g.font='bold 15px Arial, sans-serif';g.fillText(period,2,-12)}
- for(const n of str){
-  if(n===':'){g.fillRect(9,32,9,9);g.fillRect(9,58,9,9);g.translate(34,0);continue}
-  g.save();if(n==='9'){g.translate(60,100);g.rotate(Math.PI)}
-  g.fill(shapes[+n],'evenodd');g.restore();g.clearRect(0,47.5,60,3.4);g.translate(66.5,0)
+ const c=$('numbers');const [hh,mm]=str.split(':');
+ if($('digitalHour').textContent!==hh)$('digitalHour').textContent=hh;
+ if($('digitalMinute').textContent!==mm)$('digitalMinute').textContent=mm;
+ $('clockPeriod').textContent=period; c.setAttribute('aria-label',(period+' '+str).trim());
+ if(!c.clientWidth)return;
+ for(const id of ['digitalHour','digitalMinute']){
+ const el=$(id),available=el.parentElement.clientWidth;
+ const width=el.offsetWidth;if(width&&available)el.style.transform='scaleX('+Math.min(1,available/width)+')';
  }
 }
+if(document.fonts)document.fonts.ready.then(()=>tick());
 function dateLabel(d){return {date:[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('.'),day:'일월화수목금토'[d.getDay()]}}
 function forecastColor(date){
  const d=new Date(date+'T12:00:00');
@@ -149,51 +150,25 @@ function forecastColor(date){
  return d.getDay()===6?'saturday':'';
 }
 function forecastLabel(date){const d=new Date(date+'T12:00:00');return dateLabel(d).day+' '+d.getDate()}
-function leaf(value,period,bottom,turn=false){
- const el=document.createElement('div');el.className='leaf'+(bottom?' bottom':'')+(turn?' turn':'');
- const number=document.createElement('strong');number.textContent=value;el.append(number);
- if(bottom&&period){const tag=document.createElement('small');tag.textContent=period;el.append(tag)}
- return el
-}
-function updateCard(card,value,period,animate){
- const old=card.dataset.value,prev=card.dataset.period;
- if(old===value&&prev===period)return;
- card.dataset.value=value;card.dataset.period=period;
- card.replaceChildren(leaf(value,period,false),leaf(value,period,true));
- if(animate&&old){
- const front=leaf(old,prev,false,true),back=leaf(value,period,true,true);
- const lower=leaf(old,prev,true);card.append(lower,front,back);setTimeout(()=>{lower.remove();front.remove();back.remove()},600)
- }
-}
-let lastFlipMinute;
-function updateFlip(d,str){
- if(!$('flipView').classList.contains('active')||document.hidden){lastFlipMinute=undefined;return}
- const minute=Math.floor(d.getTime()/60000),period=format24?'':d.getHours()<12?'AM':'PM';
- const animate=minute===lastFlipMinute+1&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- lastFlipMinute=minute;
- const [hh,mm]=str.split(':');
- updateCard($('flipHour'),hh,period,animate);updateCard($('flipMinute'),mm,'',animate);
- $('flipView').setAttribute('aria-label',(period+' '+str).trim())
-}
-function tick(){let d=new Date(),h=d.getHours(),str=String(format24?h:(h%12||12)).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');updateFlip(d,str);digits(str,format24?'':h<12?'AM':'PM');const label=dateLabel(d);$('clockDate').textContent=label.date;$('clockDay').textContent=label.day;if($('dial').clientWidth)drawDial(d);calendar(d)}
+function tick(){let d=new Date(),h=d.getHours(),str=String(format24?h:(h%12||12)).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');digits(str,format24?'':h<12?'AM':'PM');const label=dateLabel(d);const fullDate=!!$('left').querySelector('.digital.active,.analog.active');$('clockDate').textContent=fullDate?d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일':label.date;$('clockDay').textContent=label.day+(fullDate?'요일':'');if($('dial').clientWidth)drawDial(d);calendar(d)}
 window.addEventListener('resize',tick);
-function meaning(code,day=true){if(code===0)return [day?'☀':'☾','맑음'];if(code<=2)return ['☁','구름 조금'];if(code===3)return ['☁','흐림'];if(code<50)return ['≋','안개'];if(code>=71&&code<=77||code===85||code===86)return ['❄','눈'];if(code>=95)return ['ϟ','천둥번개'];if(code>=80)return ['☂','소나기'];return ['☂','비']}
-const url='https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=7';
+function meaning(code,day=true){if(code===0)return [day?'☀':'☾','맑음'];if(code===1)return [day?'☀':'☾','대체로 맑음'];if(code===2)return ['☁','구름 조금'];if(code===3)return ['☁','흐림'];if(code<50)return ['≋','안개'];if(code>=71&&code<=77||code===85||code===86)return ['❄','눈'];if(code>=95)return ['ϟ','천둥번개'];if(code>=80)return ['☂','소나기'];return ['☂','비']}
+const url='https://api.open-meteo.com/v1/forecast?latitude=37.487&longitude=126.995&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=7';
 function renderWeather(data,cached=false){
  const c=data.current,d=data.daily,h=d?.weather_code;
  if(!c||!d||!h||h.length<7||!Number.isFinite(c.temperature_2m)||!Number.isFinite(d.temperature_2m_max?.[0])||!Number.isFinite(d.temperature_2m_min?.[0]))throw Error('Missing weather data');
  const [symbol,name]=meaning(c.weather_code,Boolean(c.is_day));
- $('temp').textContent=Math.round(c.temperature_2m)+'°';$('weatherIcon').textContent=symbol;$('condition').textContent=(cached?'저장됨 · ':'서울 · ')+name;$('high').textContent='최고 '+Math.round(d.temperature_2m_max[0])+'°';$('low').textContent='최저 '+Math.round(d.temperature_2m_min[0])+'°';$('updated').textContent=(cached?'저장된 정보 ':'기준 ')+c.time.slice(11,16);$('hourStatus').textContent=cached?'저장된 예보':'';
+ $('tempValue').textContent=Math.round(c.temperature_2m);$('temp').classList.toggle('long-temp',String(Math.round(c.temperature_2m)).length>2);weatherShape($('weatherIcon'),symbol);$('weatherIcon').setAttribute('aria-label',name);$('condition').textContent='방배동 ∙ '+name;$('high').textContent=Math.round(d.temperature_2m_max[0])+'°';$('low').textContent=Math.round(d.temperature_2m_min[0])+'°';$('updated').textContent=(cached?'저장된 정보 ':'기준 ')+c.time.slice(11,16);$('hourStatus').textContent=cached?'저장된 예보':'';
  const list=$('hoursWeather');list.replaceChildren();
- d.time.slice(0,7).forEach((date,i)=>{const row=document.createElement('div');row.className='hour-item';const [icon,name]=meaning(h[i]);[forecastLabel(date),icon,Math.round(d.temperature_2m_max[i])+'°',Math.round(d.temperature_2m_min[i])+'°'].forEach((v,j)=>{let e=document.createElement(j===2?'b':'span');e.textContent=v;if(j===0)e.className=forecastColor(date);if(j===1){e.className='symbol';e.setAttribute('aria-label',name)}row.append(e)});list.append(row)})
+ d.time.slice(0,7).forEach((date,i)=>{const row=document.createElement('div');row.className='hour-item';const [icon,name]=meaning(h[i]);[forecastLabel(date),icon,Math.round(d.temperature_2m_max[i])+'°',Math.round(d.temperature_2m_min[i])+'°'].forEach((v,j)=>{let e=document.createElement(j===2?'b':'span');e.textContent=v;if(j===0)e.className=forecastColor(date);if(j===1){e.className='symbol';weatherShape(e,v);e.setAttribute('aria-label',name)}row.append(e)});list.append(row)})
 }
-async function loadWeather(){try{const abort=new AbortController();const timer=setTimeout(()=>abort.abort(),12000);let res;try{res=await fetch(url,{signal:abort.signal,cache:'no-store'})}finally{clearTimeout(timer)}if(!res.ok)throw Error('weather unavailable');const data=await res.json();renderWeather(data);weatherData=data;try{localStorage.setItem('weekCache',JSON.stringify(data))}catch{}}
-catch{if(weatherData){renderWeather(weatherData,true);return}try{const stored=JSON.parse(localStorage.getItem('weekCache'));if(stored&&stored.daily.time[0]===new Date(Date.now()+32400000).toISOString().slice(0,10)){renderWeather(stored,true);weatherData=stored;return}}catch{}$('condition').textContent='날씨 연결 안 됨';$('hourStatus').textContent='설정에서 다시 불러올 수 있어요.';$('updated').textContent='연결 확인 필요'}}
+async function loadWeather(){try{const abort=new AbortController();const timer=setTimeout(()=>abort.abort(),12000);let res;try{res=await fetch(url,{signal:abort.signal,cache:'no-store'})}finally{clearTimeout(timer)}if(!res.ok)throw Error('weather unavailable');const data=await res.json();renderWeather(data);weatherData=data;try{localStorage.setItem('weekCacheBangbae',JSON.stringify(data))}catch{}}
+catch{if(weatherData){renderWeather(weatherData,true);return}try{const stored=JSON.parse(localStorage.getItem('weekCacheBangbae'));if(stored&&stored.daily.time[0]===new Date(Date.now()+32400000).toISOString().slice(0,10)){renderWeather(stored,true);weatherData=stored;return}}catch{}$('condition').textContent='방배동 ∙ 날씨 연결 안 됨';$('hourStatus').textContent='설정에서 다시 불러올 수 있어요.';$('updated').textContent='연결 확인 필요'}}
 $('settingsToggle').onclick=()=>{const open=$('settings').classList.toggle('open');$('settingsToggle').setAttribute('aria-expanded',String(open))};
 document.querySelector('main').addEventListener('pointerdown',e=>{if(!e.target.closest('.settings,.settings-toggle')){$('settings').classList.remove('open');$('settingsToggle').setAttribute('aria-expanded','false')}});
 $('format').onclick=()=>{format24=!format24;$('format').textContent=format24?'24H':'12H';try{localStorage.setItem('format',format24?'24':'12')}catch{}tick()};
 $('awake').onclick=keepAwake;$('refresh').onclick=()=>{setStatus('날씨 갱신 중');loadWeather()};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake();loadWeather()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake();loadWeather();refreshBusIfDue()}});
 
 
 let busOpacity=100;try{const saved=localStorage.getItem('stillBusOpacity');if(saved!==null)busOpacity=Math.max(0,Math.min(100,Number(saved)||0))}catch{}
@@ -206,11 +181,18 @@ $('busNoteInput').addEventListener('input',e=>{busNote=e.target.value;$('busNote
 let trainNote='';try{trainNote=localStorage.getItem('stillTrainNote')||''}catch{}
 $('trainNoteInput').value=trainNote;$('trainNote').textContent=trainNote;
 $('trainNoteInput').addEventListener('input',e=>{trainNote=e.target.value;$('trainNote').textContent=trainNote;try{localStorage.setItem('stillTrainNote',trainNote)}catch{}});
-setupPanel('left');setupPanel('right');applyTheme();$('format').textContent=format24?'24H':'12H';tick();setInterval(tick,500);loadWeather();setInterval(loadWeather,600000);keepAwake();
+
+{$('tempValue').textContent='—';$('weatherIcon').textContent='';$('condition').textContent='방배동 ∙ 날씨 불러오는 중';$('high').textContent='—';$('low').textContent='—';$('hoursWeather').replaceChildren();$('hourStatus').textContent='예보 불러오는 중'}$('previewBadge').hidden=!previewMode;$('previewMode').textContent=previewMode?'버스 실시간으로 전환':'버스 예시로 전환';$('previewMode').onclick=()=>{const u=new URL(location.href);if(previewMode)u.searchParams.delete('preview');else u.searchParams.set('preview','1');u.searchParams.delete('live');location.href=u.href};
+setupPanel('left');setupPanel('right');applyTheme();$('format').textContent=format24?'24H':'12H';tick();setInterval(tick,500);loadWeather();initializeBus();setInterval(loadWeather,600000);keepAwake();
 function weatherShape(el,symbol){el.textContent=symbol;if(symbol==='☀'||symbol==='☾'){el.innerHTML='<svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true" style="display:block;fill:#FFD54A">'+(symbol==='☀'?'<circle cx="16" cy="16" r="8"/><path d="M14 0h4v5h-4zM14 27h4v5h-4zM0 14h5v4H0zM27 14h5v4h-5zM3 6l3-3 4 4-3 3zM22 25l3-3 4 4-3 3zM22 7l4-4 3 3-4 4zM3 26l4-4 3 3-4 4z"/>':'<path d="M21 2A15 15 0 1 0 30 23 13 13 0 0 1 21 2Z"/>')+'</svg>'}}
 function decorateWeather(){const e=document.getElementById('weatherIcon');if(e&&!e.querySelector('svg')&&['☀','☾'].includes(e.textContent)){weatherShape(e,e.textContent)}}
 const weatherIconObserver=new MutationObserver(decorateWeather);weatherIconObserver.observe(document.getElementById('weatherIcon'),{childList:true,characterData:true,subtree:true});decorateWeather();
 
+let trainKey='',trainBusy=false;try{trainKey=localStorage.getItem('stillTrainKey')||''}catch{}
+$('trainKey').onclick=()=>{const k=prompt('서울 열린데이터광장 지하철 실시간 도착정보 인증키',trainKey);if(k===null)return;trainKey=k.trim();try{localStorage.setItem('stillTrainKey',trainKey)}catch{}loadTrain()};
+$('trainRefresh').onclick=loadTrain;
+async function loadTrain(){if(previewMode){$('trainArrival').textContent='—';$('trainNext').textContent='—';$('trainStatus').textContent='시안용 예시';return}if(trainBusy)return;if(!trainKey){$('trainStatus').textContent='설정에서 지하철 API 키 입력';return}trainBusy=true;const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);try{const r=await fetch('https://swopenapi.seoul.go.kr/api/subway/'+encodeURIComponent(trainKey)+'/json/realtimeStationArrival/0/30/'+encodeURIComponent('이수'),{signal:abort.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.realtimeArrivalList))throw Error(j.errorMessage?.message||'응답 없음');const rows=j.realtimeArrivalList.filter(a=>String(a.subwayId)==='1007'&&(String(a.trainLineNm||'').includes('내방'))).sort((a,b)=>Number(a.barvlDt)-Number(b.barvlDt));const label=a=>a?(a.arvlMsg2||'정보 없음'):'—';$('trainArrival').textContent=label(rows[0]);$('trainNext').textContent='다음 '+label(rows[1]);$('trainStatus').textContent=rows.length?'갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'해당 방향 열차 정보 없음';}catch(e){$('trainArrival').textContent='—';$('trainNext').textContent='다음 —';$('trainStatus').textContent='연결 실패 · 인증키 또는 브라우저 확인'}finally{clearTimeout(timer);trainBusy=false}}
+setTimeout(()=>{if(document.querySelector('main').dataset.hideTrain!=='true')loadTrain()},0);setInterval(()=>{if(!document.hidden&&document.querySelector('.weather.active')&&document.querySelector('main').dataset.hideTrain!=='true')loadTrain()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('main').dataset.hideTrain!=='true')loadTrain()});
 </script>
 
 <script>
@@ -218,19 +200,19 @@ const weatherIconObserver=new MutationObserver(decorateWeather);weatherIconObser
 const $d=id=>document.getElementById(id), main=document.querySelector('main'), editor=$d('designEditor'), controls=$d('designControls');
 const groups=[
 ['Layout',[
-['ratio','좌우 비율',60,40,75,1,'%'],['mx','좌우 화면 여백',5,0,12,.5,'%'],['my','상하 화면 여백',5,0,12,.5,'%'],['colgap','시계 / 정보 간격',3,0,10,.5,'%'],['align','정보 세로 정렬','center',[['flex-start','상단'],['center','가운데'],['flex-end','하단']]],['datealign','날짜 정렬','flex-start',[['flex-start','왼쪽'],['center','가운데'],['flex-end','오른쪽']]]
+['ratio','좌우 비율',58.6,40,75,.1,'%'],['mx','좌우 화면 여백',5.2,0,12,.1,'%'],['my','상하 화면 여백',10.7,0,12,.1,'%'],['colgap','시계 / 정보 간격',6.9,0,10,.1,'%'],['align','정보 세로 정렬','flex-start',[['flex-start','상단'],['center','가운데'],['flex-end','하단']]],['datealign','날짜 정렬','flex-start',[['flex-start','왼쪽'],['center','가운데'],['flex-end','오른쪽']]]
 ]],
 ['Spacing',[
-['allpad','4면 패딩',10,0,30,1,'px'],['pt','상단',10,0,30,1,'px'],['pr','오른쪽',10,0,30,1,'px'],['pb','하단',10,0,30,1,'px'],['pl','왼쪽',10,0,30,1,'px'],['cardgap','박스 사이 간격',2,0,24,1,'px'],['weathergap','날씨 위 간격',7,0,30,1,'px'],['rowgap','박스 행 간격',3,0,14,1,'px'],['hgap','번호 / 시간 간격',8,0,24,1,'px'],['icongap','아이콘 간격',6,0,18,1,'px'],['etagap','도착 / 다음 시간 간격',5,0,20,1,'px']
+['allpad','4면 패딩',0,0,30,1,'px'],['pt','상단',0,0,30,1,'px'],['pr','오른쪽',0,0,30,1,'px'],['pb','하단',0,0,30,1,'px'],['pl','왼쪽',0,0,30,1,'px'],['cardgap','박스 사이 간격',2,0,24,1,'px'],['weathergap','날씨 위 간격',7,0,30,1,'px'],['rowgap','박스 행 간격',11,0,14,1,'px'],['hgap','번호 / 시간 간격',8,0,24,1,'px'],['icongap','아이콘 간격',8,0,18,1,'px'],['etagap','도착 / 다음 시간 간격',3,0,20,1,'px']
 ]],
 ['Typography',[
-['clock','시계 크기',100,55,110,5,'%'],['date','날짜 크기',100,60,130,5,'%'],['dateweight','날짜 굵기',600,300,800,100,''],['datetrack','날짜 자간',.025,-.1,.2,.005,'em'],['transit','버스 / 지하철 크기',100,60,140,5,'%'],['weight','번호 / 시간 굵기',800,400,900,100,''],['track','번호 / 시간 자간',.035,-.1,.2,.005,'em'],['heading','정류장 / 역 이름 크기',100,60,140,5,'%'],['headingtrack','정류장 자간',.025,-.1,.2,.005,'em'],['detail','보조 정보 크기',100,60,140,5,'%'],['weather','날씨 크기',100,60,140,5,'%']
+['clock','시계 크기',100,55,110,5,'%'],['date','날짜 크기',100,60,130,5,'%'],['dateweight','날짜 굵기',600,300,800,100,''],['datetrack','날짜 자간',0,-.1,.2,.005,'em'],['transit','버스 / 지하철 크기',100,60,140,5,'%'],['weight','번호 / 시간 굵기',700,400,900,100,''],['track','번호 / 시간 자간',0,-.1,.2,.005,'em'],['heading','정류장 / 역 이름 크기',100,60,140,5,'%'],['headingtrack','정류장 자간',0,-.1,.2,.005,'em'],['detail','보조 정보 크기',100,60,140,5,'%'],['weather','날씨 크기',100,60,140,5,'%']
 ]],
 ['Color & Shape',[
-['theme','전체 글자 색상','#a5cc94','color'],['bg','화면 배경','#000000','color'],['card','박스 배경','#ffffff','color'],['opacity','박스 불투명도',100,0,100,5,'%'],['cardink','박스 글자 색상','#111111','color'],['autoink','박스 글자 자동 대비',true,'boolean'],['green','5524 아이콘','#53a83e','color'],['blue','643 아이콘','#3879df','color'],['olive','7호선 아이콘','#747f00','color'],['urgent','임박 시간 레드','#bd301e','color'],['sun','해 / 달 색상','#ffd54a','color'],['radius','박스 코너 라운드',10,0,30,1,'px'],['border','박스 테두리 두께',0,0,4,.5,'px'],['bordercolor','테두리 색상','#777777','color']
+['theme','전체 글자 색상','#ffffff','color'],['bg','화면 배경','#111111','color'],['card','박스 배경','#111111','color'],['opacity','박스 불투명도',100,0,100,5,'%'],['cardink','박스 글자 색상','#ffffff','color'],['autoink','박스 글자 자동 대비',true,'boolean'],['green','5524 아이콘','#13de00','color'],['blue','643 아이콘','#007bff','color'],['olive','7호선 아이콘','#747f00','color'],['urgent','임박 시간 레드','#bd301e','color'],['sun','해 / 달 색상','#ffd54a','color'],['radius','박스 코너 라운드',0,0,30,1,'px'],['border','박스 테두리 두께',0,0,4,.5,'px'],['bordercolor','테두리 색상','#777777','color']
 ]],
 ['Visibility',[
-['showdate','날짜',true,'boolean'],['showbus','버스',true,'boolean'],['showtrain','지하철',true,'boolean'],['showweather','날씨',true,'boolean'],['shownext','다음 차량 정보',true,'boolean'],['showstatus','갱신 / 오류 메시지',true,'boolean']
+['showdate','날짜',true,'boolean'],['showbus','버스',true,'boolean'],['showtrain','지하철',false,'boolean'],['showweather','날씨',true,'boolean'],['shownext','다음 차량 정보',true,'boolean'],['showstatus','갱신 / 오류 메시지',false,'boolean']
 ]]];
 const definitions=groups.flatMap(g=>g[1]),defaults=Object.fromEntries(definitions.map(d=>[d[0],d[2]])),key='stillClockDesignV1';
 let values={...defaults};
@@ -240,6 +222,7 @@ function load(){
  catch{}
  // Keep original color and opacity preferences shared with the regular settings.
  values.theme=$d('custom').value.toLowerCase();values.opacity=Number($d('busOpacity').value);
+
 }
 function setVar(k,v){main.style.setProperty('--d-'+k,v)}
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
@@ -249,6 +232,7 @@ function apply(save=true){
  for(const k of ['mx','my','colgap','align','weight'])setVar(k,v[k]);
  setVar('date-align',v.datealign);setVar('date-weight',v.dateweight);setVar('date-track',v.datetrack+'em');setVar('heading-track',v.headingtrack+'em');setVar('track',v.track+'em');
  for(const k of ['pt','pr','pb','pl','rowgap','cardgap','weathergap','hgap','icongap','etagap','radius','border'])setVar(k,v[k]+'px');
+ for(const k of ['rowgap','etagap','icongap'])setVar(k+'-unit',v[k]);
  for(const k of ['clock','date','transit','heading','detail','weather'])setVar(k,v[k]/100);
  for(const k of ['bg','green','blue','olive','sun','urgent'])setVar(k,v[k]);setVar('border-color',v.bordercolor);
  const c=rgb(v.card),alpha=v.opacity/100,bg=rgb(v.bg);setVar('card-rgb',c.join(','));
@@ -303,4 +287,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editor.classList.co
 sync();apply(false);
 })();
 </script>
-<script src="./transit.js?v=20261220-2"></script></body></html>
+</body></html>
