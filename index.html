@@ -419,6 +419,10 @@ main{--title-rule:0.7px;--title-gap:calc(8 * var(--u));--title-height:calc(30 * 
 #right .weather .bus-view:not(.train-view) .bus-arr .stop-count{font-size:calc(17 * var(--u) * var(--d-transit,1))}
 #right .weather .bus-view:not(.train-view) .bus-next{font-size:calc(14 * var(--u) * var(--d-detail,1));line-height:calc(17 * var(--u))}
 #right .weather .bus-view:not(.train-view) .bus-status{font-size:calc(12 * var(--u) * var(--d-detail,1))}
+
+/* Left panel clearance for phone camera / speaker */
+#left{translate:clamp(8px,1.5vw,14px) 0;}
+@media(orientation:portrait){#left{translate:clamp(8px,1.5dvh,14px) 0;}}
 </style>
 </head>
 <body style="--ink: #a5cc94; --accent: #a5cc94;">
@@ -445,7 +449,7 @@ main{--title-rule:0.7px;--title-gap:calc(8 * var(--u));--title-height:calc(30 * 
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const previewMode=true;
+const previewMode=false;
 const API='https://still-clock-bus.seoah2222.workers.dev';
 const KEY='stillTransitCode';
 let transitCode='', busBusy=false, lastRequestAt=null;
@@ -569,7 +573,7 @@ window.initializeBus=()=>{
 </script>
 <script>
 const $=id=>document.getElementById(id);
-const previewMode=true;
+const previewMode=false;
 const palette=['#a5cc94','#fffaf1','#ffc379','#ff756a','#9ecbff','#d5b7ff','#ffaac8'];
 let theme='#ffffff',format24=false,lock=null,weatherData=null,lastCalendar='';
 try{theme=localStorage.getItem('clockColor')||theme;format24=localStorage.getItem('format')==='24'}catch{}
@@ -700,7 +704,12 @@ function renderWeather(data,cached=false){
  const list=$('hoursWeather');list.replaceChildren();
  d.time.slice(0,7).forEach((date,i)=>{const row=document.createElement('div');row.className='hour-item';const [icon,name]=meaning(h[i]);[forecastLabel(date),icon,Math.round(d.temperature_2m_max[i])+'°',Math.round(d.temperature_2m_min[i])+'°'].forEach((v,j)=>{let e=document.createElement(j===2?'b':'span');e.textContent=v;if(j===0)e.className=forecastColor(date);if(j===1){e.className='symbol';weatherShape(e,v);e.setAttribute('aria-label',name)}row.append(e)});list.append(row)})
 }
-async function loadWeather(){if(previewMode){
+const refreshSeoulHour=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',hourCycle:'h23'});
+function refreshPeriod(){const h=Number(refreshSeoulHour.format(new Date()));return h>=7&&h<9?30000:7200000;}
+let weatherLast=0,weatherBusy=false;
+function refreshWeatherIfDue(){if(!document.hidden&&!weatherBusy&&Date.now()-weatherLast>=refreshPeriod())loadWeather();}
+async function loadWeather(){if(weatherBusy)return;weatherLast=Date.now();weatherBusy=true;try{await fetchWeatherData()}finally{weatherBusy=false}}
+async function fetchWeatherData(){if(previewMode){
  const day=new Date().toISOString().slice(0,10);
  const dates=Array.from({length:7},(_,i)=>{const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10)});
  renderWeather({current:{temperature_2m:3,weather_code:2,is_day:1,time:day+'T12:14'},daily:{time:dates,weather_code:[2,0,3,2,1,71,0],temperature_2m_max:[7,9,6,3,2,0,5],temperature_2m_min:[-3,-1,-2,-5,-7,-8,-4]}});
@@ -711,7 +720,7 @@ $('settingsToggle').onclick=()=>{const open=$('settings').classList.toggle('open
 document.querySelector('main').addEventListener('pointerdown',e=>{if(!e.target.closest('.settings,.settings-toggle')){$('settings').classList.remove('open');$('settingsToggle').setAttribute('aria-expanded','false')}});
 $('format').onclick=()=>{format24=!format24;$('format').textContent=format24?'24H':'12H';try{localStorage.setItem('format',format24?'24':'12')}catch{}tick()};
 $('awake').onclick=keepAwake;$('refresh').onclick=()=>{setStatus('날씨 갱신 중');loadWeather()};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake();loadWeather();refreshBusIfDue()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake();refreshWeatherIfDue();refreshBusIfDue()}});
 
 
 let busOpacity=100;try{const saved=localStorage.getItem('stillBusOpacity');if(saved!==null)busOpacity=Math.max(0,Math.min(100,Number(saved)||0))}catch{}
@@ -725,17 +734,18 @@ let trainNote='';try{trainNote=localStorage.getItem('stillTrainNote')||''}catch{
 $('trainNoteInput').value=trainNote;$('trainNote').textContent=trainNote;
 $('trainNoteInput').addEventListener('input',e=>{trainNote=e.target.value;$('trainNote').textContent=trainNote;try{localStorage.setItem('stillTrainNote',trainNote)}catch{}});
 
-{$('tempValue').textContent='—';$('weatherIcon').textContent='';$('condition').textContent='방배동 ∙ 날씨 불러오는 중';$('high').textContent='—';$('low').textContent='—';$('hoursWeather').replaceChildren();$('hourStatus').textContent='예보 불러오는 중'}$('previewBadge').hidden=false;$('previewBadge').textContent='디자인 미리보기 · 버스 및 날씨 예시';$('previewMode').textContent=previewMode?'버스 실시간으로 전환':'버스 예시로 전환';$('previewMode').hidden=true;$('busKey').disabled=true;$('trainKey').disabled=true;$('previewMode').onclick=()=>{const u=new URL(location.href);if(previewMode)u.searchParams.delete('preview');else u.searchParams.set('preview','1');u.searchParams.delete('live');location.href=u.href};
-setupPanel('left');setupPanel('right');applyTheme();$('format').textContent=format24?'24H':'12H';tick();setInterval(tick,500);loadWeather();initializeBus();setInterval(loadWeather,600000);keepAwake();
+{$('tempValue').textContent='—';$('weatherIcon').textContent='';$('condition').textContent='방배동 ∙ 날씨 불러오는 중';$('high').textContent='—';$('low').textContent='—';$('hoursWeather').replaceChildren();$('hourStatus').textContent='예보 불러오는 중'}$('previewBadge').hidden=!previewMode;$('previewBadge').textContent='디자인 미리보기 · 버스 및 날씨 예시';$('previewMode').textContent=previewMode?'버스 실시간으로 전환':'버스 예시로 전환';$('previewMode').hidden=true;$('busKey').disabled=previewMode;$('trainKey').disabled=previewMode;$('previewMode').onclick=()=>{const u=new URL(location.href);if(previewMode)u.searchParams.delete('preview');else u.searchParams.set('preview','1');u.searchParams.delete('live');location.href=u.href};
+setupPanel('left');setupPanel('right');applyTheme();$('format').textContent=format24?'24H':'12H';tick();setInterval(tick,500);loadWeather();initializeBus();setInterval(refreshWeatherIfDue,1000);keepAwake();
 function weatherShape(el,symbol){el.classList.toggle('figma-partly-cloudy',symbol==='⛅');el.textContent=symbol==='⛅'?'':symbol;if(symbol==='☀'||symbol==='☾'){el.innerHTML='<svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true" style="display:block;fill:#FFD54A">'+(symbol==='☀'?'<circle cx="16" cy="16" r="8"/><path d="M14 0h4v5h-4zM14 27h4v5h-4zM0 14h5v4H0zM27 14h5v4h-5zM3 6l3-3 4 4-3 3zM22 25l3-3 4 4-3 3zM22 7l4-4 3 3-4 4zM3 26l4-4 3 3-4 4z"/>':'<path d="M21 2A15 15 0 1 0 30 23 13 13 0 0 1 21 2Z"/>')+'</svg>'}}
 function decorateWeather(){const e=document.getElementById('weatherIcon');if(e&&!e.querySelector('svg')&&['☀','☾'].includes(e.textContent)){weatherShape(e,e.textContent)}}
 const weatherIconObserver=new MutationObserver(decorateWeather);weatherIconObserver.observe(document.getElementById('weatherIcon'),{childList:true,characterData:true,subtree:true});decorateWeather();
 
-let trainKey='',trainBusy=false;try{trainKey=localStorage.getItem('stillTrainKey')||''}catch{}
+let trainKey='',trainBusy=false,trainLast=0;try{trainKey=localStorage.getItem('stillTrainKey')||''}catch{}
 $('trainKey').onclick=()=>{const k=prompt('서울 열린데이터광장 지하철 실시간 도착정보 인증키',trainKey);if(k===null)return;trainKey=k.trim();try{localStorage.setItem('stillTrainKey',trainKey)}catch{}loadTrain()};
 $('trainRefresh').onclick=loadTrain;
-async function loadTrain(){if(previewMode){$('trainArrival').textContent='—';$('trainNext').textContent='—';$('trainStatus').textContent='시안용 예시';return}if(trainBusy)return;if(!trainKey){$('trainStatus').textContent='설정에서 지하철 API 키 입력';return}trainBusy=true;const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);try{const r=await fetch('https://swopenapi.seoul.go.kr/api/subway/'+encodeURIComponent(trainKey)+'/json/realtimeStationArrival/0/30/'+encodeURIComponent('이수'),{signal:abort.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.realtimeArrivalList))throw Error(j.errorMessage?.message||'응답 없음');const rows=j.realtimeArrivalList.filter(a=>String(a.subwayId)==='1007'&&(String(a.trainLineNm||'').includes('내방'))).sort((a,b)=>Number(a.barvlDt)-Number(b.barvlDt));const label=a=>a?(a.arvlMsg2||'정보 없음'):'—';$('trainArrival').textContent=label(rows[0]);$('trainNext').textContent='다음 '+label(rows[1]);$('trainStatus').textContent=rows.length?'갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'해당 방향 열차 정보 없음';}catch(e){$('trainArrival').textContent='—';$('trainNext').textContent='다음 —';$('trainStatus').textContent='연결 실패 · 인증키 또는 브라우저 확인'}finally{clearTimeout(timer);trainBusy=false}}
-setTimeout(()=>{if(document.querySelector('main').dataset.hideTrain!=='true')loadTrain()},0);setInterval(()=>{if(!document.hidden&&document.querySelector('.weather.active')&&document.querySelector('main').dataset.hideTrain!=='true')loadTrain()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('main').dataset.hideTrain!=='true')loadTrain()});
+async function loadTrain(){if(previewMode){$('trainArrival').textContent='—';$('trainNext').textContent='—';$('trainStatus').textContent='시안용 예시';return}if(trainBusy)return;if(!trainKey){$('trainStatus').textContent='설정에서 지하철 API 키 입력';return}trainBusy=true;trainLast=Date.now();const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);try{const r=await fetch('https://swopenapi.seoul.go.kr/api/subway/'+encodeURIComponent(trainKey)+'/json/realtimeStationArrival/0/30/'+encodeURIComponent('이수'),{signal:abort.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.realtimeArrivalList))throw Error(j.errorMessage?.message||'응답 없음');const rows=j.realtimeArrivalList.filter(a=>String(a.subwayId)==='1007'&&(String(a.trainLineNm||'').includes('내방'))).sort((a,b)=>Number(a.barvlDt)-Number(b.barvlDt));const label=a=>a?(a.arvlMsg2||'정보 없음'):'—';$('trainArrival').textContent=label(rows[0]);$('trainNext').textContent='다음 '+label(rows[1]);$('trainStatus').textContent=rows.length?'갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'해당 방향 열차 정보 없음';}catch(e){$('trainArrival').textContent='—';$('trainNext').textContent='다음 —';$('trainStatus').textContent='연결 실패 · 인증키 또는 브라우저 확인'}finally{clearTimeout(timer);trainBusy=false}}
+function refreshTrainIfDue(){if(!document.hidden&&trainKey&&!trainBusy&&document.querySelector('main').dataset.hideTrain!=='true'&&Date.now()-trainLast>=refreshPeriod())loadTrain();}
+setTimeout(()=>{if(document.querySelector('main').dataset.hideTrain!=='true')loadTrain()},0);setInterval(refreshTrainIfDue,1000);document.addEventListener('visibilitychange',refreshTrainIfDue);
 </script>
 
 <script>
